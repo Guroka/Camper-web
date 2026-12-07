@@ -157,6 +157,7 @@ function Index() {
                 aspect="portrait"
                 alt="Camper de Camper Experience Menorca en una cala"
                 label="Fiat Ducato restaurada · lista para vivir la isla"
+                src="/fotos/inicio-camper-cala.jpg"
               />
             </motion.div>
           </div>

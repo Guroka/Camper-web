@@ -84,6 +84,7 @@ function CamiDeCavalls() {
               aspect="portrait"
               alt="Sendero del Camí de Cavalls en Menorca"
               label="El Camí de Cavalls, etapa a etapa"
+              src="/fotos/cami-sendero.jpg"
             />
           </Reveal>
         </div>

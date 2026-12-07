@@ -92,6 +92,7 @@ function Sobre() {
               aspect="portrait"
               alt="La camper aparcada junto al mar en Menorca"
               label="Binibeca Vell · Menorca"
+              src="/fotos/sobre-camper-mar.jpg"
             />
           </Reveal>
         </div>

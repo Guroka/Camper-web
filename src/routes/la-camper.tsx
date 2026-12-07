@@ -75,6 +75,7 @@ function LaCamper() {
               aspect="wide"
               alt="Interior de madera de la camper"
               label="Interior de madera, restaurada en 2022"
+              src="/fotos/camper-interior.jpg"
             />
           </Reveal>
         </div>
@@ -92,15 +93,31 @@ function LaCamper() {
         </div>
         <RevealGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            { alt: "Cama de matrimonio de la camper", label: "Cama de matrimonio" },
-            { alt: "Cocina de gas de la camper", label: "Cocina de gas" },
-            { alt: "Mesa trasera convertible en cama", label: "Mesa trasera convertible" },
-            { alt: "Nevera de la camper", label: "Nevera" },
+            {
+              alt: "Cama de matrimonio de la camper",
+              label: "Cama de matrimonio",
+              src: "/fotos/camper-cama.jpg",
+            },
+            {
+              alt: "Cocina de gas de la camper",
+              label: "Cocina de gas",
+              src: "/fotos/camper-cocina.jpg",
+            },
+            {
+              alt: "Mesa trasera convertible en cama",
+              label: "Mesa trasera convertible",
+              src: "/fotos/camper-mesa.jpg",
+            },
+            { alt: "Nevera de la camper", label: "Nevera", src: "/fotos/camper-nevera.jpg" },
             { alt: "Ducha exterior de la camper", label: "Ducha exterior" },
-            { alt: "Detalle del interior de madera", label: "Interior de madera" },
+            {
+              alt: "Detalle del interior de madera",
+              label: "Interior de madera",
+              src: "/fotos/camper-detalle-madera.jpg",
+            },
           ].map((p) => (
             <motion.div key={p.alt} variants={itemVariants}>
-              <PhotoFrame aspect="square" alt={p.alt} label={p.label} />
+              <PhotoFrame aspect="square" alt={p.alt} label={p.label} src={p.src} />
             </motion.div>
           ))}
         </RevealGroup>
