@@ -1,0 +1,162 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Camper Experience Menorca — Design system
+ * Cálido, natural, mediterráneo. Libertad, mar, slow life.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand tokens */
+  --color-slate: var(--slate);
+  --color-slate-soft: var(--slate-soft);
+  --color-terracota: var(--terracota);
+  --color-terracota-hover: var(--terracota-hover);
+  --color-terracota-soft: var(--terracota-soft);
+  --color-cream: var(--cream);
+  --color-cream-soft: var(--cream-soft);
+  --color-sand: var(--sand);
+
+  --font-display: "Cormorant Garamond", serif;
+  --font-body: "DM Sans", sans-serif;
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Brand palette */
+  --slate: oklch(0.22 0.018 195); /* #1F2A2E verde pizarra */
+  --slate-soft: oklch(0.27 0.02 195);
+  --terracota: oklch(0.595 0.165 38); /* #C45A34 */
+  --terracota-hover: oklch(0.635 0.17 38); /* #DD6B42 */
+  --terracota-soft: oklch(0.595 0.165 38 / 0.08);
+  --cream: oklch(0.965 0.02 90); /* #FCF8ED crema arena */
+  --cream-soft: oklch(0.955 0.018 90);
+  --sand: oklch(0.9 0.025 85);
+
+  /* Semantic */
+  --background: var(--cream);
+  --foreground: oklch(0.24 0.02 195);
+  --card: oklch(1 0 0 / 70%);
+  --card-foreground: oklch(0.24 0.02 195);
+  --popover: var(--cream);
+  --popover-foreground: oklch(0.24 0.02 195);
+  --primary: var(--terracota);
+  --primary-foreground: oklch(0.98 0.005 90);
+  --secondary: var(--slate);
+  --secondary-foreground: oklch(0.98 0.005 90);
+  --muted: oklch(0.93 0.015 90);
+  --muted-foreground: oklch(0.5 0.015 200); /* #8F8F8F-ish */
+  --accent: var(--terracota-soft);
+  --accent-foreground: var(--slate);
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.98 0.005 90);
+  --border: oklch(0.88 0.015 90);
+  --input: oklch(0.9 0.015 90);
+  --ring: var(--terracota);
+}
+
+.dark {
+  --background: var(--slate);
+  --foreground: oklch(0.96 0.01 90);
+  --card: oklch(0.27 0.02 195 / 70%);
+  --card-foreground: oklch(0.96 0.01 90);
+  --popover: var(--slate);
+  --popover-foreground: oklch(0.96 0.01 90);
+  --primary: var(--terracota);
+  --primary-foreground: oklch(0.98 0.005 90);
+  --secondary: oklch(0.32 0.02 195);
+  --secondary-foreground: oklch(0.96 0.01 90);
+  --muted: oklch(0.32 0.02 195);
+  --muted-foreground: oklch(0.7 0.015 90);
+  --accent: var(--terracota-soft);
+  --accent-foreground: oklch(0.96 0.01 90);
+  --destructive: oklch(0.65 0.2 25);
+  --destructive-foreground: oklch(0.98 0.005 90);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: var(--terracota);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+}
+
+/* Subtle sand grain texture for cream sections */
+@utility sand-grain {
+  background-image:
+    radial-gradient(circle at 20% 30%, oklch(0.9 0.025 85 / 0.5) 1px, transparent 1.4px),
+    radial-gradient(circle at 70% 60%, oklch(0.9 0.025 85 / 0.35) 1px, transparent 1.6px);
+  background-size:
+    18px 18px,
+    26px 26px;
+}
+
+/* Slate gradient for dark sections */
+@utility slate-gradient {
+  background: linear-gradient(
+    160deg,
+    oklch(0.22 0.018 195) 0%,
+    oklch(0.25 0.02 196) 55%,
+    oklch(0.2 0.018 194) 100%
+  );
+}
+
+/* Frosted glass on light sections */
+@utility cream-glass {
+  background-color: oklch(1 0 0 / 55%);
+  backdrop-filter: blur(14px) saturate(120%);
+}
