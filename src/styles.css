@@ -38,6 +38,11 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
+  /* Desplazamiento inferior del widget de chat (GoHighLevel).
+   * Configurar el widget con este offset para que no tape el CTA móvil.
+   */
+  --chat-bottom-offset: 90px;
+
   /* Brand tokens */
   --color-slate: var(--slate);
   --color-slate-soft: var(--slate-soft);

@@ -1,6 +1,11 @@
 import { CtaButton } from "./cta-button";
 
-/** Barra fija inferior en móvil con el CTA siempre accesible. */
+/** Barra fija inferior en móvil con el CTA siempre accesible.
+ *
+ * La esquina inferior derecha se deja libre para el widget flotante de
+ * GoHighLevel (chat). Configurar el widget con el offset inferior definido
+ * en --chat-bottom-offset (90px en móvil) para que no tape el CTA.
+ */
 export function MobileCtaBar() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 lg:hidden">

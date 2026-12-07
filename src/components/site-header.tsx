@@ -25,8 +25,8 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full transition-colors duration-300",
-        scrolled ? "slate-gradient shadow-[0_8px_30px_-12px_rgba(31,42,46,0.4)]" : "bg-transparent",
+        "sticky top-0 z-50 w-full slate-gradient transition-colors duration-300",
+        scrolled ? "shadow-[0_8px_30px_-12px_rgba(31,42,46,0.4)]" : "",
       )}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:py-4">

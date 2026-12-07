@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { SITE } from "@/components/site-data";
 import { cn } from "@/lib/utils";
 
@@ -31,15 +32,13 @@ export function CtaButton({
   label = "Solicitar reserva",
 }: CtaButtonProps) {
   return (
-    <a
-      href={SITE.calendarUrl}
-      target="_blank"
-      rel="noopener noreferrer"
+    <Link
+      to="/reservar#calendario"
       className={cn(base, variants[variant], className)}
       data-cta="solicitar-reserva"
     >
       {label}
-    </a>
+    </Link>
   );
 }
 

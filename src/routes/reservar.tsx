@@ -173,11 +173,14 @@ function Reservar() {
         </div>
 
         <Reveal className="mt-10">
-          <div className="overflow-hidden rounded-3xl border border-white/10 bg-white shadow-2xl">
+          <div
+            id="calendario"
+            className="scroll-mt-24 overflow-hidden rounded-3xl border border-white/10 bg-white shadow-2xl"
+          >
             <iframe
               src={SITE.calendarUrl}
               title="Calendario de disponibilidad — Camper Experience Menorca"
-              className="h-[700px] w-full border-0 sm:h-[760px]"
+              className="min-h-[700px] w-full border-0 sm:min-h-[760px]"
               loading="lazy"
             />
           </div>
