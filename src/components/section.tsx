@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /** Sección con padding vertical consistente (max 80px desktop / 48px móvil). */
@@ -7,10 +7,12 @@ export function Section({
   children,
   className,
   variant = "cream",
+  style,
 }: {
   children: ReactNode;
   className?: string;
   variant?: "cream" | "slate" | "cream-soft" | "terracota-soft";
+  style?: CSSProperties;
 }) {
   const bg = {
     cream: "bg-cream",
@@ -19,7 +21,7 @@ export function Section({
     "terracota-soft": "bg-terracota-soft",
   }[variant];
   return (
-    <section className={cn("py-12 sm:py-16 lg:py-20", bg, className)}>
+    <section className={cn("py-12 sm:py-16 lg:py-20", bg, className)} style={style}>
       <div className="mx-auto max-w-6xl px-4 sm:px-6">{children}</div>
     </section>
   );

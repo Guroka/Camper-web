@@ -124,7 +124,18 @@ function LaCamper() {
       </Section>
 
       {/* Equipamiento */}
-      <Section variant="cream-soft">
+      <Section
+        variant="cream-soft"
+        className="section--textura"
+        style={
+          {
+            "--textura": "url('/fotos/05_fondo_sutil_equipamiento_textura_arena.jpg')",
+            "--textura-opacity": "0.06",
+            "--textura-opacity-mobile": "0.05",
+            "--textura-pos": "center",
+          } as React.CSSProperties
+        }
+      >
         <div className="mb-10 max-w-2xl">
           <SectionEyebrow>Equipamiento</SectionEyebrow>
           <SectionTitle>Todo lo que lleva, sin sorpresas</SectionTitle>

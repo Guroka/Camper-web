@@ -165,7 +165,18 @@ function Index() {
       </div>
 
       {/* Dolores */}
-      <Section variant="cream-soft">
+      <Section
+        variant="cream-soft"
+        className="section--textura sand-grain"
+        style={
+          {
+            "--textura": "url('/fotos/03_fondo_sutil_inicio_agua_turquesa_menorca.jpg')",
+            "--textura-opacity": "0.08",
+            "--textura-opacity-mobile": "0.05",
+            "--textura-pos": "center 55%",
+          } as React.CSSProperties
+        }
+      >
         <div className="mx-auto max-w-3xl text-center">
           <SectionEyebrow>¿Te suena?</SectionEyebrow>
           <SectionTitle className="sm:text-center">
@@ -243,7 +254,18 @@ function Index() {
       </Section>
 
       {/* CTA final */}
-      <Section variant="slate">
+      <Section
+        variant="slate"
+        className="relative overflow-hidden"
+        style={
+          {
+            backgroundImage:
+              "linear-gradient(rgba(31,42,46,0.72), rgba(31,42,46,0.72)), url('/fotos/07_extra_amanecer_cala_corb_es_castell.jpg')",
+            backgroundSize: "cover",
+            backgroundPosition: "center 60%",
+          } as React.CSSProperties
+        }
+      >
         <div className="mx-auto max-w-2xl text-center">
           <SectionEyebrow dark>Tu viaje empieza aquí</SectionEyebrow>
           <h2 className="font-display text-3xl font-semibold leading-tight text-white sm:text-4xl">

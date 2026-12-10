@@ -165,3 +165,41 @@
   background-color: oklch(1 0 0 / 55%);
   backdrop-filter: blur(14px) saturate(120%);
 }
+
+/* Textura de fondo sutil para secciones (usar con --textura, --textura-opacity, --textura-pos) */
+.section--textura {
+  position: relative;
+  isolation: isolate;
+  background: #fcf8ed;
+}
+
+.section--textura::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: var(--textura);
+  background-position: var(--textura-pos, center);
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: var(--textura-opacity, 0.08);
+}
+
+.section--textura::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    #fcf8ed 0%,
+    rgba(252, 248, 237, 0.8) 45%,
+    #fcf8ed 100%
+  );
+}
+
+@media (max-width: 768px) {
+  .section--textura::before {
+    opacity: var(--textura-opacity-mobile, 0.05);
+  }
+}

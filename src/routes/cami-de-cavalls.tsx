@@ -91,7 +91,18 @@ function CamiDeCavalls() {
       </Section>
 
       {/* Cómo funciona la ruta */}
-      <Section variant="cream">
+      <Section
+        variant="cream-soft"
+        className="section--textura"
+        style={
+          {
+            "--textura": "url('/fotos/04_fondo_sutil_cami_de_cavalls_pasarela_mesquida.jpg')",
+            "--textura-opacity": "0.09",
+            "--textura-opacity-mobile": "0.05",
+            "--textura-pos": "center 70%",
+          } as React.CSSProperties
+        }
+      >
         <div className="mb-10 max-w-2xl">
           <SectionEyebrow>Cómo funciona</SectionEyebrow>
           <SectionTitle>Cada etapa, a tu ritmo y bien resuelta</SectionTitle>
