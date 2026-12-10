@@ -49,7 +49,7 @@ const PASOS = [
   },
   {
     icon: Moon,
-    title: "Duermes donde terminas",
+    title: "Duermes cerca de donde terminas",
     text: "Al acabar el día, la camper te espera para cenar y dormir.",
   },
   {

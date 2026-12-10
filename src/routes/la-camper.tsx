@@ -32,7 +32,7 @@ export const Route = createFileRoute("/la-camper")({
       {
         property: "og:description",
         content:
-          "Fiat Ducato L1H1 restaurada en 2022, interior de madera, 3 plazas y todo equipado para recorrer Menorca.",
+          "Fiat Ducato de 2011 restaurada en 2022, interior de madera, 3 plazas y todo equipado para recorrer Menorca.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -59,11 +59,11 @@ function LaCamper() {
           <div>
             <SectionEyebrow dark>La camper</SectionEyebrow>
             <h1 className="font-display text-4xl font-semibold leading-tight text-white sm:text-5xl">
-              Una Fiat Ducato L1H1 restaurada con alma de madera
+              Una Fiat Ducato de 2011 restaurada con alma de madera
             </h1>
             <Lead dark className="mt-4">
-              De 2011, restaurada en 2022, con interior de madera y todo equipado para que tú solo
-              tengas que aparcar y mirar el mar.
+              Restaurada en 2022, con interior de madera y todo equipado para que tú solo tengas que
+              aparcar y mirar el mar.
             </Lead>
             <div className="mt-8 flex flex-col items-start gap-2">
               <CtaButton className="px-8 py-3.5 text-base" />
@@ -87,8 +87,8 @@ function LaCamper() {
           <SectionEyebrow>Galería</SectionEyebrow>
           <SectionTitle>Su interior, de cerca</SectionTitle>
           <Lead className="mt-4">
-            Espacio para dos adultos (un bebé cabe sin problema) y todo lo que necesitáis para vivir
-            la isla varios días.
+            3 plazas: una pareja con un bebé va sin problema, y todo lo que necesitas para vivir la
+            isla varios días.
           </Lead>
         </div>
         <RevealGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -157,7 +157,7 @@ function LaCamper() {
               <h3 className="font-display text-xl font-semibold text-slate">3 plazas</h3>
             </div>
             <p className="mt-3 text-sm text-muted-foreground">
-              Pensada para 2 adultos. Un bebé cabe sin problema.
+              Una pareja con un bebé va sin problema.
             </p>
           </Reveal>
           <Reveal className="rounded-2xl border border-slate/10 bg-card p-6" delay={0.08}>

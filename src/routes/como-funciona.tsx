@@ -16,6 +16,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CtaButton, CtaMicrocopy } from "@/components/cta-button";
 import { Section, SectionEyebrow, SectionTitle, Lead } from "@/components/section";
 import { Reveal, RevealGroup, itemVariants } from "@/components/reveal";
+import { SITE } from "@/components/site-data";
 
 export const Route = createFileRoute("/como-funciona")({
   head: () => ({
@@ -184,6 +185,21 @@ function ComoFunciona() {
           <p className="mt-4 text-white/70">
             Escríbenos y te respondemos lo antes posible. Y si ya lo tienes claro, solicita tu
             reserva.
+          </p>
+          <p className="mt-4 text-sm text-white/70">
+            <a
+              href={`mailto:${SITE.email}`}
+              className="underline decoration-white/30 underline-offset-4 transition-colors hover:text-white"
+            >
+              {SITE.email}
+            </a>
+            {" · "}
+            <a
+              href={SITE.phoneHref}
+              className="underline decoration-white/30 underline-offset-4 transition-colors hover:text-white"
+            >
+              {SITE.phoneDisplay}
+            </a>
           </p>
           <div className="mt-8 flex flex-col items-center gap-2">
             <CtaButton className="px-8 py-3.5 text-base" />
