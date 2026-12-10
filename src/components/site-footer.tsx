@@ -12,7 +12,7 @@ const LEGAL_LINKS = [
 export function SiteFooter() {
   return (
     <footer className="slate-gradient mt-0 text-white/80">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
+      <div className="mx-auto max-w-6xl px-4 py-12 pb-28 sm:px-6 lg:py-16 lg:pb-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-1">
             <Logo variant="light" />

@@ -39,7 +39,7 @@ export function CookieBanner() {
 
   return (
     <div
-      className="fixed inset-x-0 bottom-[calc(var(--chat-bottom-offset)+0.75rem)] z-50 px-4 sm:bottom-4 sm:px-6"
+      className="fixed inset-x-0 bottom-28 z-50 px-4 sm:bottom-4 sm:px-6"
       role="dialog"
       aria-label="Preferencias de cookies"
     >
