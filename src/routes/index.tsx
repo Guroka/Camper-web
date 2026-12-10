@@ -104,8 +104,8 @@ function Index() {
           fetchPriority="low"
           className="absolute inset-0 hidden h-full w-full object-cover object-[center_45%] sm:block"
         />
-        <div className="absolute inset-0 slate-gradient sm:opacity-[0.86]" />
-        <div className="absolute inset-0 sand-grain opacity-20" />
+        <div className="absolute inset-0 bg-slate sm:bg-transparent sm:bg-[linear-gradient(90deg,rgba(31,42,46,0.92)_0%,rgba(31,42,46,0.90)_38%,rgba(31,42,46,0.50)_100%)]" />
+        <div className="absolute inset-0 sand-grain opacity-15" />
         <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div>
@@ -162,17 +162,17 @@ function Index() {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="hidden lg:block"
+              className="hidden lg:flex lg:items-center lg:justify-center"
             >
               <PhotoFrame
-                aspect="portrait"
+                aspect="none"
                 alt="Camper Fiat Ducato de Camper Experience Menorca aparcada junto a una cala de Menorca"
                 label="Fiat Ducato restaurada · lista para vivir la isla"
                 src="/fotos/inicio-camper-cala.webp"
                 width={1560}
                 height={1040}
-                className="mx-auto aspect-[5/6] lg:max-h-[560px]"
-                imgClassName="object-[20%_60%]"
+                className="mx-auto aspect-[5/6] w-full max-w-[466px] lg:max-h-[560px]"
+                imgClassName="object-[28%_55%]"
               />
             </motion.div>
           </div>

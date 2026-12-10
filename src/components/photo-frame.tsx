@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
  * reemplazar por una <img src="..."> cuando se suban las fotos.
  */
 type PhotoFrameProps = {
-  aspect?: "video" | "square" | "portrait" | "wide";
+  aspect?: "video" | "square" | "portrait" | "wide" | "none";
   className?: string;
   alt: string;
   /** Cuando tengas la URL real de la foto, pásala aquí. */
@@ -23,6 +23,7 @@ const aspectMap = {
   square: "aspect-square",
   portrait: "aspect-[4/5]",
   wide: "aspect-[3/2]",
+  none: "",
 };
 
 export function PhotoFrame({
