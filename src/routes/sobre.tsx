@@ -5,6 +5,9 @@ import { Reveal } from "@/components/reveal";
 import { PhotoFrame } from "@/components/photo-frame";
 import { SITE } from "@/components/site-data";
 
+// TODO: Rubén elige 2–3 reseñas literales de Google (nombre, mes/año y texto exacto).
+const REVIEWS: { name: string; date: string; text: string }[] = [];
+
 export const Route = createFileRoute("/sobre")({
   head: () => ({
     meta: [
@@ -117,6 +120,30 @@ function Sobre() {
             Ver las reseñas en Google
           </a>
         </Reveal>
+        {REVIEWS.length > 0 ? (
+          <div className="mx-auto mt-8 grid max-w-5xl gap-4 md:grid-cols-3">
+            {REVIEWS.slice(0, 3).map((r) => (
+              <article
+                key={`${r.name}-${r.date}`}
+                className="rounded-2xl border border-slate/10 bg-card p-6 text-left shadow-sm"
+              >
+                <p className="text-sm text-terracota" aria-label="5 de 5 estrellas">
+                  ★★★★★
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">“{r.text}”</p>
+                <div className="mt-4 flex items-center gap-3">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-terracota-soft text-sm font-semibold text-terracota">
+                    {r.name.slice(0, 1)}
+                  </span>
+                  <div>
+                    <p className="text-sm font-medium text-slate">{r.name}</p>
+                    <p className="text-xs text-muted-foreground">{r.date}</p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : null}
       </Section>
 
       {/* CTA */}

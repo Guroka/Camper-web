@@ -18,6 +18,9 @@ import { Section, SectionEyebrow, SectionTitle, Lead } from "@/components/sectio
 import { Reveal, RevealGroup, itemVariants } from "@/components/reveal";
 import { SITE } from "@/components/site-data";
 
+// TODO: Rubén elige 1 reseña literal de Google para mostrar junto al widget (nombre, mes/año y texto exacto).
+const REVIEWS: { name: string; date: string; text: string }[] = [];
+
 export const Route = createFileRoute("/reservar")({
   head: () => ({
     meta: [
@@ -232,6 +235,20 @@ function Reservar() {
             <BackupForm />
           </div>
         </Reveal>
+
+        {REVIEWS.length > 0 ? (
+          <Reveal className="mt-10">
+            <div className="mx-auto max-w-xl rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+              <p className="text-sm text-terracota-hover" aria-label="5 de 5 estrellas">
+                ★★★★★
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-white/75">“{REVIEWS[0].text}”</p>
+              <p className="mt-3 text-sm font-medium text-white/90">
+                {REVIEWS[0].name} · <span className="text-white/55">{REVIEWS[0].date}</span>
+              </p>
+            </div>
+          </Reveal>
+        ) : null}
       </Section>
 
       {/* Contacto (solo info, no compite con el CTA) */}
