@@ -97,7 +97,7 @@ function Sobre() {
               aspect="portrait"
               alt="Camper de Camper Experience Menorca aparcada junto al mar en Menorca"
               label="Binibeca Vell · Menorca"
-              src="/fotos/sobre-camper-mar.jpg"
+              src="/fotos/sobre-camper-mar.webp"
               width={1140}
               height={996}
             />

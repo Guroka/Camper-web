@@ -84,9 +84,9 @@ function CamiDeCavalls() {
               aspect="portrait"
               alt="Sendero del Camí de Cavalls junto al mar en Menorca"
               label="El Camí de Cavalls, etapa a etapa"
-              src="/fotos/cami-sendero.jpg"
-              width={1350}
-              height={1800}
+              src="/fotos/cami-sendero.webp"
+              width={1020}
+              height={1360}
             />
           </Reveal>
         </div>
@@ -98,7 +98,7 @@ function CamiDeCavalls() {
         className="section--textura"
         style={
           {
-            "--textura": "url('/fotos/04_fondo_sutil_cami_de_cavalls_pasarela_mesquida.jpg')",
+            "--textura": "url('/fotos/04_fondo_sutil_cami_de_cavalls_pasarela_mesquida.webp')",
             "--textura-opacity": "0.09",
             "--textura-opacity-mobile": "0.05",
             "--textura-pos": "center 70%",

@@ -157,7 +157,7 @@ function Index() {
                 aspect="portrait"
                 alt="Camper Fiat Ducato de Camper Experience Menorca aparcada junto a una cala de Menorca"
                 label="Fiat Ducato restaurada · lista para vivir la isla"
-                src="/fotos/inicio-camper-cala.jpg"
+                src="/fotos/inicio-camper-cala.webp"
                 width={1560}
                 height={1040}
               />
@@ -172,7 +172,7 @@ function Index() {
         className="section--textura sand-grain"
         style={
           {
-            "--textura": "url('/fotos/03_fondo_sutil_inicio_agua_turquesa_menorca.jpg')",
+            "--textura": "url('/fotos/03_fondo_sutil_inicio_agua_turquesa_menorca.webp')",
             "--textura-opacity": "0.08",
             "--textura-opacity-mobile": "0.05",
             "--textura-pos": "center 55%",
@@ -262,7 +262,7 @@ function Index() {
         style={
           {
             backgroundImage:
-              "linear-gradient(rgba(31,42,46,0.72), rgba(31,42,46,0.72)), url('/fotos/07_extra_amanecer_cala_corb_es_castell.jpg')",
+              "linear-gradient(rgba(31,42,46,0.72), rgba(31,42,46,0.72)), url('/fotos/07_extra_amanecer_cala_corb_es_castell.webp')",
             backgroundSize: "cover",
             backgroundPosition: "center 60%",
           } as React.CSSProperties

@@ -75,7 +75,7 @@ function LaCamper() {
               aspect="wide"
               alt="Interior de madera de la camper Fiat Ducato restaurada"
               label="Interior de madera, restaurada en 2022"
-              src="/fotos/camper-interior.jpg"
+              src="/fotos/camper-interior.webp"
               width={1800}
               height={1350}
             />
@@ -98,28 +98,28 @@ function LaCamper() {
             {
               alt: "Cama de matrimonio de la camper",
               label: "Cama de matrimonio",
-              src: "/fotos/camper-cama.jpg",
+              src: "/fotos/camper-cama.webp",
               width: 1350,
               height: 1800,
             },
             {
               alt: "Cocina de gas de la camper",
               label: "Cocina de gas",
-              src: "/fotos/camper-cocina.jpg",
+              src: "/fotos/camper-cocina.webp",
               width: 1800,
               height: 1350,
             },
             {
               alt: "Mesa trasera convertible en cama",
               label: "Mesa trasera convertible",
-              src: "/fotos/camper-mesa.jpg",
+              src: "/fotos/camper-mesa.webp",
               width: 1800,
               height: 1350,
             },
             {
               alt: "Nevera de la camper",
               label: "Nevera",
-              src: "/fotos/camper-nevera.jpg",
+              src: "/fotos/camper-nevera.webp",
               width: 768,
               height: 1024,
             },
@@ -132,7 +132,7 @@ function LaCamper() {
             {
               alt: "Detalle del interior de madera",
               label: "Interior de madera",
-              src: "/fotos/camper-detalle-madera.jpg",
+              src: "/fotos/camper-detalle-madera.webp",
               width: 1350,
               height: 1800,
             },
@@ -157,7 +157,7 @@ function LaCamper() {
         className="section--textura"
         style={
           {
-            "--textura": "url('/fotos/05_fondo_sutil_equipamiento_textura_arena.jpg')",
+            "--textura": "url('/fotos/05_fondo_sutil_equipamiento_textura_arena.webp')",
             "--textura-opacity": "0.06",
             "--textura-opacity-mobile": "0.05",
             "--textura-pos": "center",

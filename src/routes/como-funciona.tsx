@@ -122,9 +122,9 @@ function ComoFunciona() {
               aspect="portrait"
               alt="Camino empedrado de Binibeca Vell, en Menorca"
               label="Te recogemos y te llevamos a la camper"
-              src="/fotos/01_hero_como_funciona_cami_vell_biniancolla.jpg"
-              width={2400}
-              height={1800}
+              src="/fotos/01_hero_como_funciona_cami_vell_biniancolla.webp"
+              width={1600}
+              height={1200}
             />
           </Reveal>
         </div>

@@ -68,9 +68,7 @@ const CONDICIONES = [
 
 const CANCELACION = [
   { rango: "Hasta 30 días antes", pct: "Gratis", gratis: true },
-  { rango: "29–20 días antes", pct: "20%", gratis: false },
-  { rango: "19–10 días antes", pct: "50%", gratis: false },
-  { rango: "Menos de 10 días", pct: "100%", gratis: false },
+  // TODO: confirmar con Rubén el resto de tramos y porcentajes de cancelación (si los hay).
 ];
 
 function Reservar() {
@@ -98,9 +96,9 @@ function Reservar() {
               aspect="portrait"
               alt="Atardecer en la playa de Binibeca, Menorca"
               label="Menorca te espera a tu ritmo"
-              src="/fotos/02_hero_tarifas_atardecer_binibeca.jpg"
-              width={2400}
-              height={1800}
+              src="/fotos/02_hero_tarifas_atardecer_binibeca.webp"
+              width={1600}
+              height={1200}
               imgClassName="object-[50%_45%] saturate-[0.85]"
             />
           </Reveal>
@@ -159,7 +157,6 @@ function Reservar() {
         <div className="mb-10 max-w-2xl">
           <SectionEyebrow>Cancelación</SectionEyebrow>
           <SectionTitle>Si tienes que anular, sin sustos</SectionTitle>
-          {/* TODO: confirmar con Rubén los tramos de cancelación distintos de "gratis hasta 30 días antes" (20% 29-20 días, 50% 19-10 días, 100% menos de 10 días). */}
         </div>
         <RevealGroup className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {CANCELACION.map((c) => (
@@ -180,6 +177,17 @@ function Reservar() {
               )}
             </motion.div>
           ))}
+          {/* TODO: confirmar con Rubén el resto de tramos y porcentajes de cancelación (si los hay) antes de publicarlos. */}
+          <motion.div
+            variants={itemVariants}
+            className="rounded-2xl border border-dashed border-slate/20 bg-card p-5 text-center"
+          >
+            <p className="text-xs uppercase tracking-wide text-muted-foreground">Resto de tramos</p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {/* TODO: completar tramos y porcentajes confirmados por Rubén. */}
+              Pendiente de confirmar
+            </p>
+          </motion.div>
         </RevealGroup>
       </Section>
 
