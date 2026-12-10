@@ -82,9 +82,11 @@ function CamiDeCavalls() {
           <Reveal>
             <PhotoFrame
               aspect="portrait"
-              alt="Sendero del Camí de Cavalls en Menorca"
+              alt="Sendero del Camí de Cavalls junto al mar en Menorca"
               label="El Camí de Cavalls, etapa a etapa"
               src="/fotos/cami-sendero.jpg"
+              width={1350}
+              height={1800}
             />
           </Reveal>
         </div>

@@ -38,7 +38,7 @@ export function SiteHeader() {
               key={item.to}
               to={item.to}
               className={cn(
-                "rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
+                "rounded-full px-3 py-2 text-sm font-medium transition-colors",
                 "text-white/75 hover:text-white",
                 location.pathname === item.to && "text-white",
               )}
@@ -49,9 +49,9 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-4 lg:flex">
-          <ExternalGoogleBadge />
-          <CtaButton variant="primary" />
+        <div className="hidden items-center gap-3 lg:flex">
+          <ExternalGoogleBadge className="hidden xl:inline-flex" />
+          <CtaButton variant="primary" className="shrink-0 px-5 py-2.5" />
         </div>
 
         <button

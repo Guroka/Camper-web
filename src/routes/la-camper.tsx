@@ -73,9 +73,11 @@ function LaCamper() {
           <Reveal>
             <PhotoFrame
               aspect="wide"
-              alt="Interior de madera de la camper"
+              alt="Interior de madera de la camper Fiat Ducato restaurada"
               label="Interior de madera, restaurada en 2022"
               src="/fotos/camper-interior.jpg"
+              width={1800}
+              height={1350}
             />
           </Reveal>
         </div>
@@ -97,27 +99,53 @@ function LaCamper() {
               alt: "Cama de matrimonio de la camper",
               label: "Cama de matrimonio",
               src: "/fotos/camper-cama.jpg",
+              width: 1350,
+              height: 1800,
             },
             {
               alt: "Cocina de gas de la camper",
               label: "Cocina de gas",
               src: "/fotos/camper-cocina.jpg",
+              width: 1800,
+              height: 1350,
             },
             {
               alt: "Mesa trasera convertible en cama",
               label: "Mesa trasera convertible",
               src: "/fotos/camper-mesa.jpg",
+              width: 1800,
+              height: 1350,
             },
-            { alt: "Nevera de la camper", label: "Nevera", src: "/fotos/camper-nevera.jpg" },
-            { alt: "Ducha exterior de la camper", label: "Ducha exterior" },
+            {
+              alt: "Nevera de la camper",
+              label: "Nevera",
+              src: "/fotos/camper-nevera.jpg",
+              width: 768,
+              height: 1024,
+            },
+            {
+              alt: "Ducha exterior de la camper",
+              label: "Ducha exterior",
+              width: 1200,
+              height: 1200,
+            },
             {
               alt: "Detalle del interior de madera",
               label: "Interior de madera",
               src: "/fotos/camper-detalle-madera.jpg",
+              width: 1350,
+              height: 1800,
             },
           ].map((p) => (
             <motion.div key={p.alt} variants={itemVariants}>
-              <PhotoFrame aspect="square" alt={p.alt} label={p.label} src={p.src} />
+              <PhotoFrame
+                aspect="square"
+                alt={p.alt}
+                label={p.label}
+                src={p.src}
+                width={p.width}
+                height={p.height}
+              />
             </motion.div>
           ))}
         </RevealGroup>

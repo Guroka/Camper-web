@@ -56,8 +56,10 @@ function Sobre() {
           <Reveal>
             <PhotoFrame
               aspect="portrait"
-              alt="Rubén en Menorca, junto a la camper"
+              alt="Rubén de Camper Experience Menorca junto a la camper"
               label="Rubén, de Camper Experience Menorca"
+              width={1200}
+              height={1500}
             />
           </Reveal>
         </div>
@@ -93,9 +95,11 @@ function Sobre() {
           <Reveal className="lg:pt-16">
             <PhotoFrame
               aspect="portrait"
-              alt="La camper aparcada junto al mar en Menorca"
+              alt="Camper de Camper Experience Menorca aparcada junto al mar en Menorca"
               label="Binibeca Vell · Menorca"
               src="/fotos/sobre-camper-mar.jpg"
+              width={1140}
+              height={996}
             />
           </Reveal>
         </div>

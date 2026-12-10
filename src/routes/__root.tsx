@@ -14,6 +14,7 @@ import { reportVibeError } from "../lib/vibe-error-reporting";
 import { SiteHeader } from "../components/site-header";
 import { SiteFooter } from "../components/site-footer";
 import { MobileCtaBar } from "../components/mobile-cta-bar";
+import { SITE } from "../components/site-data";
 
 const FONT_DISPLAY = "Cormorant Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500";
 const FONT_BODY = "DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700";
@@ -87,7 +88,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Alquiler camper Menorca: recorre la isla a tu ritmo, sin hotel y sin horarios. Te recogemos en el aeropuerto, kilómetros ilimitados y asesoramiento local.",
+          "Alquiler camper en Menorca: recorre la isla a tu ritmo, sin hotel y sin horarios. Te recogemos en el aeropuerto, kilómetros ilimitados y asesoramiento local.",
       },
       { name: "author", content: "Camper Experience Menorca" },
       {
@@ -101,6 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      // TODO: añadir og:image con una foto real cuando esté definida la URL de producción.
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -114,6 +116,33 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: `https://fonts.googleapis.com/css2?family=${FONT_DISPLAY}&family=${FONT_BODY}&display=swap`,
       },
       { rel: "stylesheet", href: appCss },
+      // TODO: añadir favicon y apple-touch-icon cuando estén listos.
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          name: "Camper Experience Menorca",
+          telephone: SITE.phoneDisplay,
+          email: SITE.email,
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Binibeca Vell",
+            addressRegion: "Menorca",
+            addressCountry: "ES",
+            // TODO: completar dirección postal exacta (calle y código postal) cuando Rubén la confirme.
+          },
+          sameAs: [SITE.instagram],
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: SITE.googleRating.replace(",", "."),
+            reviewCount: SITE.googleReviewCount,
+          },
+          // TODO: añadir URL de producción, coordenadas y horario cuando estén confirmados.
+        }),
+      },
     ],
   }),
   shellComponent: RootShell,
