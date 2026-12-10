@@ -335,13 +335,14 @@ function BackupForm() {
         const form = e.currentTarget;
         const data = new FormData(form);
         const nombre = String(data.get("nombre") || "").trim();
-        const contacto = String(data.get("contacto") || "").trim();
+        const email = String(data.get("email") || "").trim();
+        const telefono = String(data.get("telefono") || "").trim();
         const contexto = String(data.get("contexto") || "").trim();
         const subject = encodeURIComponent(
           `Solicitud de reserva — ${nombre || "Camper Experience Menorca"}`,
         );
         const body = encodeURIComponent(
-          `Nombre: ${nombre}\nCorreo o teléfono: ${contacto}\n¿Qué necesitas para tu viaje?: ${contexto}`,
+          `Nombre: ${nombre}\nCorreo: ${email}\nTeléfono (opcional): ${telefono || "-"}\n¿Qué necesitas para tu viaje?: ${contexto}`,
         );
         window.location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
       }}
@@ -356,11 +357,23 @@ function BackupForm() {
         />
       </div>
       <div>
-        <label className="mb-1.5 block text-sm font-medium text-white/90">Correo o teléfono</label>
+        <label className="mb-1.5 block text-sm font-medium text-white/90">Correo</label>
         <input
-          name="contacto"
+          name="email"
+          type="email"
           required
-          placeholder="tu@email.com o tu teléfono"
+          placeholder="tu@email.com"
+          className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm text-white outline-none transition placeholder:text-white/40 focus:border-terracota focus:ring-2 focus:ring-terracota/30"
+        />
+      </div>
+      <div>
+        <label className="mb-1.5 block text-sm font-medium text-white/90">
+          Teléfono <span className="font-normal text-white/45">(opcional)</span>
+        </label>
+        <input
+          name="telefono"
+          type="tel"
+          placeholder="Tu teléfono"
           className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm text-white outline-none transition placeholder:text-white/40 focus:border-terracota focus:ring-2 focus:ring-terracota/30"
         />
       </div>
@@ -375,6 +388,21 @@ function BackupForm() {
           className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/40 focus:border-terracota focus:ring-2 focus:ring-terracota/30"
         />
       </div>
+      <label className="flex items-start gap-3 text-sm text-white/75">
+        <input
+          type="checkbox"
+          name="privacidad"
+          required
+          className="mt-1 h-4 w-4 rounded border-white/30 bg-white/5 text-terracota focus:ring-terracota/40"
+        />
+        <span>
+          He leído y acepto la{" "}
+          <a href="/privacidad" className="text-terracota-hover underline-offset-4 hover:underline">
+            política de privacidad
+          </a>
+          .
+        </span>
+      </label>
       <button
         type="submit"
         className="w-full rounded-full bg-terracota px-6 py-3.5 text-sm font-medium text-primary-foreground transition-all hover:bg-terracota-hover hover:scale-[1.01] active:scale-[0.99]"

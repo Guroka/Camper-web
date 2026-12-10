@@ -14,6 +14,7 @@ import { reportVibeError } from "../lib/vibe-error-reporting";
 import { SiteHeader } from "../components/site-header";
 import { SiteFooter } from "../components/site-footer";
 import { MobileCtaBar } from "../components/mobile-cta-bar";
+import { CookieBanner } from "../components/cookie-banner";
 import { SITE } from "../components/site-data";
 
 const FONT_DISPLAY = "Cormorant Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500";
@@ -172,11 +173,12 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col bg-background">
         <SiteHeader />
-        <main className="flex-1 pb-24 sm:pb-0">
+        <main className="flex-1 pb-28 sm:pb-0">
           <Outlet />
         </main>
         <SiteFooter />
         <MobileCtaBar />
+        <CookieBanner />
       </div>
     </QueryClientProvider>
   );

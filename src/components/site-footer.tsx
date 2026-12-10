@@ -6,7 +6,7 @@ import { NAV_ITEMS, SITE } from "./site-data";
 const LEGAL_LINKS = [
   { label: "Aviso legal", to: "/aviso-legal" },
   { label: "Política de privacidad", to: "/privacidad" },
-  { label: "Cookies", to: "/cookies" },
+  { label: "Política de cookies", to: "/cookies" },
 ];
 
 export function SiteFooter() {
