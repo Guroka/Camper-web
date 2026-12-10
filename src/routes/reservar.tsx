@@ -123,6 +123,12 @@ function Reservar() {
             best
           />
         </RevealGroup>
+        <Reveal className="mt-6">
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Incluye transporte del y al aeropuerto incluido, km ilimitados, seguro a todo riesgo con
+            franquicia y cancelación gratis hasta 30 días antes.
+          </p>
+        </Reveal>
       </Section>
 
       {/* Condiciones */}
@@ -150,6 +156,7 @@ function Reservar() {
         <div className="mb-10 max-w-2xl">
           <SectionEyebrow>Cancelación</SectionEyebrow>
           <SectionTitle>Si tienes que anular, sin sustos</SectionTitle>
+          {/* TODO: confirmar con Rubén los tramos de cancelación distintos de "gratis hasta 30 días antes" (20% 29-20 días, 50% 19-10 días, 100% menos de 10 días). */}
         </div>
         <RevealGroup className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {CANCELACION.map((c) => (
@@ -191,6 +198,7 @@ function Reservar() {
             id="calendario"
             className="scroll-mt-24 overflow-hidden rounded-3xl border border-white/10 bg-white shadow-2xl"
           >
+            {/* TODO: los textos dentro del iframe de GoHighLevel (idioma, botón, nombre, "De €100/día", recogida) no se pueden cambiar desde este código. Revisar en GHL. */}
             <iframe
               src={SITE.calendarUrl}
               title="Calendario de disponibilidad — Camper Experience Menorca"
