@@ -14,6 +14,7 @@ import {
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { CtaButton, CtaMicrocopy } from "@/components/cta-button";
+import { PhotoFrame } from "@/components/photo-frame";
 import { Section, SectionEyebrow, SectionTitle, Lead } from "@/components/section";
 import { Reveal, RevealGroup, itemVariants } from "@/components/reveal";
 import { SITE } from "@/components/site-data";
@@ -101,19 +102,31 @@ function ComoFunciona() {
     <>
       {/* Hero */}
       <Section variant="slate" className="!py-16 lg:!py-24">
-        <div className="max-w-2xl">
-          <SectionEyebrow dark>Cómo funciona</SectionEyebrow>
-          <h1 className="font-display text-4xl font-semibold leading-tight text-white sm:text-5xl">
-            De la terminal a la cala, sin escalas
-          </h1>
-          <Lead dark className="mt-4">
-            Todo pensado para que no pierdas ni un minuto del primer día en traslados ni trámites.
-            Te recogemos, te entregamos la camper y a vivir la isla.
-          </Lead>
-          <div className="mt-8 flex flex-col items-start gap-2">
-            <CtaButton className="px-8 py-3.5 text-base" />
-            <CtaMicrocopy className="text-white/55" />
+        <div className="grid items-center gap-10 lg:grid-cols-2">
+          <div className="max-w-2xl">
+            <SectionEyebrow dark>Cómo funciona</SectionEyebrow>
+            <h1 className="font-display text-4xl font-semibold leading-tight text-white sm:text-5xl">
+              De la terminal a la cala, sin escalas
+            </h1>
+            <Lead dark className="mt-4">
+              Todo pensado para que no pierdas ni un minuto del primer día en traslados ni trámites.
+              Te recogemos, te entregamos la camper y a vivir la isla.
+            </Lead>
+            <div className="mt-8 flex flex-col items-start gap-2">
+              <CtaButton className="px-8 py-3.5 text-base" />
+              <CtaMicrocopy className="text-white/55" />
+            </div>
           </div>
+          <Reveal className="hidden lg:block">
+            <PhotoFrame
+              aspect="portrait"
+              alt="Camino empedrado de Binibeca Vell, en Menorca"
+              label="Te recogemos y te llevamos a la camper"
+              src="/fotos/01_hero_como_funciona_cami_vell_biniancolla.jpg"
+              width={2400}
+              height={1800}
+            />
+          </Reveal>
         </div>
       </Section>
 

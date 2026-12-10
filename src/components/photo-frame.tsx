@@ -13,6 +13,9 @@ type PhotoFrameProps = {
   /** Cuando tengas la URL real de la foto, pásala aquí. */
   src?: string;
   label?: string;
+  width?: number;
+  height?: number;
+  imgClassName?: string;
 };
 
 const aspectMap = {
@@ -22,7 +25,16 @@ const aspectMap = {
   wide: "aspect-[3/2]",
 };
 
-export function PhotoFrame({ aspect = "video", className, alt, src, label }: PhotoFrameProps) {
+export function PhotoFrame({
+  aspect = "video",
+  className,
+  alt,
+  src,
+  label,
+  width,
+  height,
+  imgClassName,
+}: PhotoFrameProps) {
   return (
     <div
       className={cn(
@@ -35,8 +47,13 @@ export function PhotoFrame({ aspect = "video", className, alt, src, label }: Pho
         <img
           src={src}
           alt={alt}
+          width={width}
+          height={height}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+          className={cn(
+            "h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]",
+            imgClassName,
+          )}
         />
       ) : (
         <div className="absolute inset-0 sand-grain flex flex-col items-center justify-center gap-2 bg-sand/40 text-slate/40">

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 import { CtaButton, CtaMicrocopy } from "@/components/cta-button";
+import { PhotoFrame } from "@/components/photo-frame";
 import { Section, SectionEyebrow, SectionTitle, Lead } from "@/components/section";
 import { Reveal, RevealGroup, itemVariants } from "@/components/reveal";
 import { SITE } from "@/components/site-data";
@@ -74,19 +75,32 @@ function Reservar() {
     <>
       {/* Hero */}
       <Section variant="slate" className="!py-16 lg:!py-24">
-        <div className="max-w-2xl">
-          <SectionEyebrow dark>Tarifas y reserva</SectionEyebrow>
-          <h1 className="font-display text-4xl font-semibold leading-tight text-white sm:text-5xl">
-            Reserva tu camper sin compromiso
-          </h1>
-          <Lead dark className="mt-4">
-            Mira los precios por temporada y el calendario de disponibilidad. Cuando lo tengas
-            claro, solicítalo y te confirmamos lo antes posible.
-          </Lead>
-          <div className="mt-8 flex flex-col items-start gap-2">
-            <CtaButton className="px-8 py-3.5 text-base" />
-            <CtaMicrocopy className="text-white/55" />
+        <div className="grid items-center gap-10 lg:grid-cols-2">
+          <div className="max-w-2xl">
+            <SectionEyebrow dark>Tarifas y reserva</SectionEyebrow>
+            <h1 className="font-display text-4xl font-semibold leading-tight text-white sm:text-5xl">
+              Reserva tu camper sin compromiso
+            </h1>
+            <Lead dark className="mt-4">
+              Mira los precios por temporada y el calendario de disponibilidad. Cuando lo tengas
+              claro, solicítalo y te confirmamos lo antes posible.
+            </Lead>
+            <div className="mt-8 flex flex-col items-start gap-2">
+              <CtaButton className="px-8 py-3.5 text-base" />
+              <CtaMicrocopy className="text-white/55" />
+            </div>
           </div>
+          <Reveal className="hidden lg:block">
+            <PhotoFrame
+              aspect="portrait"
+              alt="Atardecer en la playa de Binibeca, Menorca"
+              label="Menorca te espera a tu ritmo"
+              src="/fotos/02_hero_tarifas_atardecer_binibeca.jpg"
+              width={2400}
+              height={1800}
+              imgClassName="object-[50%_45%] saturate-[0.85]"
+            />
+          </Reveal>
         </div>
       </Section>
 
