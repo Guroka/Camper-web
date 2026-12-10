@@ -93,9 +93,20 @@ function Index() {
   return (
     <>
       {/* Hero */}
-      <div className="relative overflow-hidden slate-gradient">
-        <div className="absolute inset-0 sand-grain opacity-30" />
-        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:py-28">
+      <div className="relative overflow-hidden bg-slate">
+        <img
+          src="/fotos/07_extra_amanecer_cala_corb_es_castell.webp"
+          alt=""
+          aria-hidden="true"
+          width={1920}
+          height={928}
+          decoding="async"
+          fetchPriority="low"
+          className="absolute inset-0 hidden h-full w-full object-cover object-[center_45%] sm:block"
+        />
+        <div className="absolute inset-0 slate-gradient sm:opacity-[0.86]" />
+        <div className="absolute inset-0 sand-grain opacity-20" />
+        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div>
               <motion.span
@@ -160,6 +171,8 @@ function Index() {
                 src="/fotos/inicio-camper-cala.webp"
                 width={1560}
                 height={1040}
+                className="mx-auto aspect-[5/6] lg:max-h-[560px]"
+                imgClassName="object-[20%_60%]"
               />
             </motion.div>
           </div>
@@ -256,18 +269,7 @@ function Index() {
       </Section>
 
       {/* CTA final */}
-      <Section
-        variant="slate"
-        className="relative overflow-hidden"
-        style={
-          {
-            backgroundImage:
-              "linear-gradient(rgba(31,42,46,0.72), rgba(31,42,46,0.72)), url('/fotos/07_extra_amanecer_cala_corb_es_castell.webp')",
-            backgroundSize: "cover",
-            backgroundPosition: "center 60%",
-          } as React.CSSProperties
-        }
-      >
+      <Section variant="slate">
         <div className="mx-auto max-w-2xl text-center">
           <SectionEyebrow dark>Tu viaje empieza aquí</SectionEyebrow>
           <h2 className="font-display text-3xl font-semibold leading-tight text-white sm:text-4xl">
