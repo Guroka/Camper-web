@@ -18,8 +18,32 @@ import { Section, SectionEyebrow, SectionTitle, Lead } from "@/components/sectio
 import { Reveal, RevealGroup, itemVariants } from "@/components/reveal";
 import { SITE } from "@/components/site-data";
 
-// TODO: Rubén elige 1 reseña literal de Google para mostrar junto al widget (nombre, mes/año y texto exacto).
-const REVIEWS: { name: string; date: string; text: string }[] = [];
+type Review = {
+  name: string;
+  text: string;
+  /** Fecha de la reseña, si la tenemos confirmada. Si falta, no se muestra nada. */
+  date?: string;
+  /** Aclaración bajo la reseña (por ejemplo, si es una traducción). */
+  note?: string;
+};
+
+// Reseñas reales de Google. Los nombres son los que aparecen en Google.
+const REVIEWS: Review[] = [
+  {
+    name: "Kutty_Rose",
+    text: "Mi pareja y yo reservamos la furgoneta durante 9 días en agosto. ¡Era una furgoneta fantástica, muy bien equipada, acogedora y cómoda! Rubén es un anfitrión estupendo que da muchos consejos útiles sobre la isla y es muy atento. ¡Lo recomendamos encarecidamente! El precio del alquiler también es inmejorable. Gracias de nuevo por su hospitalidad y amabilidad; sin duda volveremos a utilizar sus servicios cuando regresemos.",
+    // TODO: sustituir por el texto original en francés cuando lo tengamos.
+    note: "Traducida por Google",
+  },
+  {
+    name: "Idoya Rey",
+    text: "Siempre existe cierto temor con las empresas de alquiler de vehículos. Que si tratan de quedarse con la fianza, que si te acusan de ciertos rayones que ya tenía vehículo... hasta que llegas a Camper Expierence [sic] Menorca. Es todo lo contrario. Intentan que disfrutes todo lo posible y que confíes en que no habrá trampas ante cualquier eventualidad. Además te cuidan durante todo el viaje con información detallada de recorridos, lugares para ducharse e incluso advertencias si la meteorología de complica. Sus furgos son tremendamente acogedoras, como un hogar sobre ruedas, que cuidamos como si fuera nuestro. Estoy segura de que repetiremos.",
+  },
+  {
+    name: "Maria Zamora",
+    text: "Nos encantó recorrer la isla en furgo de Camper Experience Menorca. Los dueños majísimos y super atentos y a la furgo no le faltaba detalle. Tuvimos un problema con el agua y vinieron para arreglarla. Muy pendientes de que estuviéramos bien y nos dijeron un montón de recomendaciones. Si volvemos por la zona, ¡repetiremos seguro!",
+  },
+];
 
 export const Route = createFileRoute("/reservar")({
   head: () => ({
@@ -248,13 +272,43 @@ function Reservar() {
 
         {REVIEWS.length > 0 ? (
           <Reveal className="mt-10">
-            <div className="mx-auto max-w-xl rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
-              <p className="text-sm text-terracota-hover" aria-label="5 de 5 estrellas">
-                ★★★★★
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-white/75">“{REVIEWS[0].text}”</p>
-              <p className="mt-3 text-sm font-medium text-white/90">
-                {REVIEWS[0].name} · <span className="text-white/55">{REVIEWS[0].date}</span>
+            <div className="mx-auto max-w-5xl">
+              <h3 className="text-center font-display text-2xl font-semibold text-white">
+                Lo que dicen quienes ya la han vivido
+              </h3>
+              <div className="mt-6 grid gap-4 md:grid-cols-3">
+                {REVIEWS.map((review) => (
+                  <figure
+                    key={review.name}
+                    className="flex flex-col rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm"
+                  >
+                    <p className="text-sm text-terracota-hover" aria-label="5 de 5 estrellas">
+                      ★★★★★
+                    </p>
+                    <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-white/75">
+                      “{review.text}”
+                    </blockquote>
+                    <figcaption className="mt-4 text-sm font-medium text-white/90">
+                      {review.name}
+                      {review.date ? <span className="text-white/55"> · {review.date}</span> : null}
+                      {review.note ? (
+                        <span className="mt-1 block text-xs font-normal text-white/50">
+                          {review.note}
+                        </span>
+                      ) : null}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+              <p className="mt-6 text-center">
+                <a
+                  href={SITE.googleReviewsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-sm font-medium text-terracota-hover underline-offset-4 hover:underline"
+                >
+                  Ver todas las reseñas en Google <ExternalLink className="h-3.5 w-3.5" />
+                </a>
               </p>
             </div>
           </Reveal>
