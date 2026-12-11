@@ -62,17 +62,17 @@ export const Route = createFileRoute("/aviso-legal")({
             <div className="space-y-2">
               <p>Camper Experience Menorca, con base en Binibeca Vell (Menorca, Islas Baleares).</p>
               <p>
-                {/* TODO: añadir razón social / nombre y apellidos del titular cuando Rubén lo confirme. */}
                 Razón social / nombre del titular:{" "}
-                <span className="font-medium">TODO (pendiente de confirmar)</span>
+                <span className="font-medium">Rubén Álvarez Conesa</span>
               </p>
               <p>
-                {/* TODO: añadir NIF/CIF del titular cuando Rubén lo confirme. */}
-                NIF/CIF: <span className="font-medium">TODO (pendiente de confirmar)</span>
+                NIF/CIF: <span className="font-medium">23056655-Y</span>
               </p>
               <p>
-                {/* TODO: añadir domicilio completo del titular cuando Rubén lo confirme. */}
-                Domicilio: <span className="font-medium">TODO (pendiente de confirmar)</span>
+                Domicilio:{" "}
+                <span className="font-medium">
+                  Urb. Binibeca Vell 230 B, 07711 Sant Lluís, Menorca, Illes Balears
+                </span>
               </p>
               <p>
                 Contacto:{" "}
