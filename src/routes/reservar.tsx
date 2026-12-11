@@ -392,7 +392,7 @@ function BackupForm() {
         <textarea
           name="contexto"
           rows={3}
-          placeholder="Cuéntanos tus fechas, si vienes con perro o bebé, lo que tengas en mente…"
+          placeholder="Cuéntanos tus fechas, si vienes con perro, lo que tengas en mente…"
           className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/40 focus:border-terracota focus:ring-2 focus:ring-terracota/30"
         />
       </div>

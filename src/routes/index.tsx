@@ -229,8 +229,8 @@ function Index() {
             Tres maneras de recorrer Menorca contigo al frente
           </SectionTitle>
           <Lead className="mt-4 sm:mx-auto sm:text-center">
-            Una sola camper con 3 plazas: una pareja con un bebé va sin problema, y tu perro también
-            es bienvenido. Con nuestra asesoría local detrás de cada día.
+            Una sola camper con 2 plazas: ideal para una pareja, y admite mascotas pequeñas y
+            medianas. Con nuestra asesoría local detrás de cada día.
           </Lead>
         </div>
         <RevealGroup className="mt-12 grid gap-6 md:grid-cols-3">

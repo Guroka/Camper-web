@@ -32,7 +32,7 @@ export const Route = createFileRoute("/la-camper")({
       {
         property: "og:description",
         content:
-          "Fiat Ducato de 2011 restaurada en 2022, interior de madera, 3 plazas y todo equipado para recorrer Menorca.",
+          "Fiat Ducato de 2011 restaurada en 2022, interior de madera, 2 plazas y todo equipado para recorrer Menorca.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -89,8 +89,7 @@ function LaCamper() {
           <SectionEyebrow>Galería</SectionEyebrow>
           <SectionTitle>Su interior, de cerca</SectionTitle>
           <Lead className="mt-4">
-            3 plazas: una pareja con un bebé va sin problema, y todo lo que necesitas para vivir la
-            isla varios días.
+            2 plazas: ideal para una pareja, y todo lo que necesitas para vivir la isla varios días.
           </Lead>
         </div>
         <RevealGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -193,11 +192,9 @@ function LaCamper() {
           <Reveal className="rounded-2xl border border-slate/10 bg-card p-6">
             <div className="flex items-center gap-3">
               <Users className="h-5 w-5 text-terracota" />
-              <h3 className="font-display text-xl font-semibold text-slate">3 plazas</h3>
+              <h3 className="font-display text-xl font-semibold text-slate">2 plazas</h3>
             </div>
-            <p className="mt-3 text-sm text-muted-foreground">
-              Una pareja con un bebé va sin problema.
-            </p>
+            <p className="mt-3 text-sm text-muted-foreground">Ideal para una pareja.</p>
           </Reveal>
           <Reveal className="rounded-2xl border border-slate/10 bg-card p-6" delay={0.08}>
             <div className="flex items-center gap-3">
