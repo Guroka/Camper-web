@@ -164,17 +164,18 @@ function Index() {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="hidden lg:flex lg:items-center lg:justify-center"
+              className="flex items-center justify-center"
             >
               <PhotoFrame
-                aspect="none"
+                aspect="wide"
                 alt="Camper Fiat Ducato de Camper Experience Menorca aparcada junto a una cala de Menorca"
                 label="Fiat Ducato restaurada · lista para vivir la isla"
                 src="/fotos/inicio-camper-cala.webp"
                 width={1560}
                 height={1040}
-                className="mx-auto aspect-[5/6] w-full max-w-[466px] lg:max-h-[560px]"
-                imgClassName="object-[28%_55%]"
+                className="mx-auto w-full max-w-[560px] lg:max-w-none"
+                imgClassName="object-[25%_75%]"
+                zoomOnHover={false}
               />
             </motion.div>
           </div>

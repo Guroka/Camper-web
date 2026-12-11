@@ -16,6 +16,8 @@ type PhotoFrameProps = {
   width?: number;
   height?: number;
   imgClassName?: string;
+  /** Desactiva el zoom al pasar el ratón (útil si la foto no se puede recortar). */
+  zoomOnHover?: boolean;
 };
 
 const aspectMap = {
@@ -35,6 +37,7 @@ export function PhotoFrame({
   width,
   height,
   imgClassName,
+  zoomOnHover = true,
 }: PhotoFrameProps) {
   return (
     <div
@@ -52,7 +55,8 @@ export function PhotoFrame({
           height={height}
           loading="lazy"
           className={cn(
-            "h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]",
+            "h-full w-full object-cover",
+            zoomOnHover && "transition-transform duration-700 group-hover:scale-[1.03]",
             imgClassName,
           )}
         />
