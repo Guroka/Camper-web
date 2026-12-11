@@ -272,8 +272,18 @@ function Index() {
       </Section>
 
       {/* CTA final */}
-      <Section variant="slate">
-        <div className="mx-auto max-w-2xl text-center">
+      <Section variant="slate" className="relative overflow-hidden">
+        <img
+          src="/fotos/vista-mar-mirador-camino.webp"
+          alt="Vista del mar desde el mirador de un camino"
+          width={1024}
+          height={768}
+          decoding="async"
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-slate/80" />
+        <div className="relative mx-auto max-w-2xl text-center">
           <SectionEyebrow dark>Tu viaje empieza aquí</SectionEyebrow>
           <h2 className="font-display text-3xl font-semibold leading-tight text-white sm:text-4xl">
             ¿Listo para vivir Menorca sin prisa?
