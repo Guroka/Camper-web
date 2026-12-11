@@ -93,8 +93,9 @@ const CONDICIONES = [
 ];
 
 const CANCELACION = [
+  // TODO: "Cancelación gratis hasta 30 días antes" no confirmado por Rubén, ni este punto ni más tramos.
   { rango: "Hasta 30 días antes", pct: "Gratis", gratis: true },
-  // TODO: confirmar con Rubén el resto de tramos y porcentajes de cancelación (si los hay).
+  // TODO: no publicar tramos nuevos hasta que Rubén los confirme.
 ];
 
 function Reservar() {
@@ -151,6 +152,7 @@ function Reservar() {
           />
         </RevealGroup>
         <Reveal className="mt-6">
+          {/* TODO: "Cancelación gratis hasta 30 días antes" no confirmado por Rubén, ni este punto ni más tramos. */}
           <p className="text-sm leading-relaxed text-muted-foreground">
             Incluye transporte del y al aeropuerto incluido, km ilimitados, seguro a todo riesgo con
             franquicia y cancelación gratis hasta 30 días antes.
@@ -203,14 +205,14 @@ function Reservar() {
               )}
             </motion.div>
           ))}
-          {/* TODO: confirmar con Rubén el resto de tramos y porcentajes de cancelación (si los hay) antes de publicarlos. */}
+          {/* TODO: resto de tramos de cancelación no confirmado por Rubén, ni este punto ni más tramos. No publicarlos hasta que los confirme. */}
           <motion.div
             variants={itemVariants}
             className="rounded-2xl border border-dashed border-slate/20 bg-card p-5 text-center"
           >
             <p className="text-xs uppercase tracking-wide text-muted-foreground">Resto de tramos</p>
             <p className="mt-2 text-sm text-muted-foreground">
-              {/* TODO: completar tramos y porcentajes confirmados por Rubén. */}
+              {/* TODO: tramos pendientes, no confirmado por Rubén, ni este punto ni más tramos. */}
               Pendiente de confirmar
             </p>
           </motion.div>

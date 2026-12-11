@@ -50,6 +50,7 @@ const VENTAJAS = [
   { icon: RouteIcon, text: "Kilómetros ilimitados" },
   { icon: ShieldCheck, text: "Seguro a todo riesgo con franquicia" },
   { icon: PawPrint, text: "Se admiten mascotas" },
+  // TODO: "Cancelación gratis hasta 30 días antes" no confirmado por Rubén, ni este punto ni más tramos.
   { icon: CalendarCheck, text: "Cancelación gratis hasta 30 días antes" },
   { icon: Sun, text: "Disponible todo el año" },
 ];

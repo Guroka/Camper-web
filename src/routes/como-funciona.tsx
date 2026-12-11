@@ -83,6 +83,7 @@ const FAQS = [
   },
   {
     q: "¿Y si tengo que cancelar?",
+    // TODO: "Cancelación gratis hasta 30 días antes" no confirmado por Rubén, ni este punto ni más tramos. No publicar tramos nuevos.
     a: "Cancelación gratis hasta 30 días antes; 20% de 29 a 20 días; 50% de 19 a 10 días; 100% con menos de 10 días. Puedes ver el detalle completo en la página de tarifas y reserva.",
   },
   {
