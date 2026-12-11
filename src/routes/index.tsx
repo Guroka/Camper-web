@@ -98,13 +98,12 @@ function Index() {
       {/* Hero */}
       <div className="relative overflow-hidden bg-slate">
         <img
-          src="/fotos/07_extra_amanecer_cala_corb_es_castell.webp"
-          alt=""
-          aria-hidden="true"
-          width={1920}
-          height={928}
+          src="/fotos/vista-mar-interior-camper.webp"
+          alt="Vista del mar desde el interior de la camper"
+          width={1600}
+          height={1200}
           decoding="async"
-          fetchPriority="low"
+          fetchPriority="high"
           className="absolute inset-0 hidden h-full w-full object-cover object-[center_45%] sm:block"
         />
         <div className="absolute inset-0 bg-slate sm:bg-transparent sm:bg-[linear-gradient(90deg,rgba(31,42,46,0.92)_0%,rgba(31,42,46,0.90)_38%,rgba(31,42,46,0.50)_100%)]" />

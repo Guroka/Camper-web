@@ -144,13 +144,6 @@ export const Route = createFileRoute("/aviso-legal")({
                   · WordPress Photo Directory ·{" "}
                   <span className="font-medium">URL de origen: TODO</span>.
                 </li>
-                <li>
-                  07. «Amanecer en Cala Corb, Es Castell» (título orientativo) · Travelinho ·{" "}
-                  <ExternalA href="https://creativecommons.org/licenses/by-sa/3.0/">
-                    CC BY-SA 3.0
-                  </ExternalA>{" "}
-                  · Wikimedia Commons · <span className="font-medium">URL de origen: TODO</span>.
-                </li>
               </ul>
               <p className="text-xs">
                 Nota: la foto 06 (extra) no aparece listada aquí porque no se usa actualmente en la
