@@ -20,6 +20,10 @@ dist-ssr
 *.local
 src/tailwind.config.vibe.json
 
+# Material de trabajo local (no subir al repositorio)
+originales/
+codigo-src.txt
+
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars
