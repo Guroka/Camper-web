@@ -176,6 +176,7 @@ function Index() {
                 className="mx-auto w-full max-w-[560px] lg:max-w-none"
                 imgClassName="object-[25%_75%]"
                 zoomOnHover={false}
+                priority
               />
             </motion.div>
           </div>

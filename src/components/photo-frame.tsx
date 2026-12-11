@@ -18,6 +18,8 @@ type PhotoFrameProps = {
   imgClassName?: string;
   /** Desactiva el zoom al pasar el ratón (útil si la foto no se puede recortar). */
   zoomOnHover?: boolean;
+  /** Carga la foto sin lazy loading y con prioridad alta (héroes que se ven al abrir). */
+  priority?: boolean;
 };
 
 const aspectMap = {
@@ -38,6 +40,7 @@ export function PhotoFrame({
   height,
   imgClassName,
   zoomOnHover = true,
+  priority = false,
 }: PhotoFrameProps) {
   return (
     <div
@@ -53,7 +56,8 @@ export function PhotoFrame({
           alt={alt}
           width={width}
           height={height}
-          loading="lazy"
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : undefined}
           className={cn(
             "h-full w-full object-cover",
             zoomOnHover && "transition-transform duration-700 group-hover:scale-[1.03]",
