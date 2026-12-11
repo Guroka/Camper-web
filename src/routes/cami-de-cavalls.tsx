@@ -5,6 +5,7 @@ import { CtaButton, CtaMicrocopy } from "@/components/cta-button";
 import { PhotoFrame } from "@/components/photo-frame";
 import { Section, SectionEyebrow, SectionTitle, Lead } from "@/components/section";
 import { Reveal, RevealGroup, itemVariants } from "@/components/reveal";
+import { SITE } from "@/components/site-data";
 
 export const Route = createFileRoute("/cami-de-cavalls")({
   head: () => ({
@@ -25,8 +26,10 @@ export const Route = createFileRoute("/cami-de-cavalls")({
           "Haces las etapas caminando y nosotros movemos la camper hasta el final de cada etapa. La mejor época para los clientes activos.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE.url}/cami-de-cavalls` },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: `${SITE.url}/cami-de-cavalls` }],
   }),
   component: CamiDeCavalls,
 });

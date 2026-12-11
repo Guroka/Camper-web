@@ -15,6 +15,7 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const SITE = {
+  url: "https://www.camperexperiencemenorca.com",
   phoneDisplay: "696 18 74 67",
   phoneHref: "tel:+34696187467",
   email: "camperexperience.menorca@gmail.com",

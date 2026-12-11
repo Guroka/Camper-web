@@ -42,8 +42,10 @@ export const Route = createFileRoute("/reservar")({
           "Precios de alquiler de la camper en Menorca por temporada y calendario de disponibilidad. Solicita tu reserva sin compromiso y te confirmamos lo antes posible.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE.url}/reservar` },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: `${SITE.url}/reservar` }],
   }),
   component: Reservar,
 });

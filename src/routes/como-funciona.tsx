@@ -38,8 +38,10 @@ export const Route = createFileRoute("/como-funciona")({
           "Te recogemos en el aeropuerto de Mahón y te entregamos la camper en Binibeca Vell. Todo el proceso, en 4 pasos.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE.url}/como-funciona` },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: `${SITE.url}/como-funciona` }],
   }),
   component: ComoFunciona,
 });

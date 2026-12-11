@@ -37,8 +37,10 @@ export const Route = createFileRoute("/")({
           "Sin hotel, sin horarios y sin prisa. Te recogemos en el aeropuerto y te entregamos la camper lista para vivir la isla.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE.url}/` },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: `${SITE.url}/` }],
   }),
   component: Index,
 });

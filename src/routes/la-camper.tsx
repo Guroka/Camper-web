@@ -15,6 +15,7 @@ import { CtaButton, CtaMicrocopy } from "@/components/cta-button";
 import { PhotoFrame } from "@/components/photo-frame";
 import { Section, SectionEyebrow, SectionTitle, Lead } from "@/components/section";
 import { Reveal, RevealGroup, itemVariants } from "@/components/reveal";
+import { SITE } from "@/components/site-data";
 
 export const Route = createFileRoute("/la-camper")({
   head: () => ({
@@ -35,8 +36,10 @@ export const Route = createFileRoute("/la-camper")({
           "Fiat Ducato de 2011 restaurada en 2022, interior de madera, 2 plazas y todo equipado para recorrer Menorca.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE.url}/la-camper` },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: `${SITE.url}/la-camper` }],
   }),
   component: LaCamper,
 });

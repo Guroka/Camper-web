@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- TODO: sustituir https://TU-DOMINIO.com por el dominio real de producción antes de publicar. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://TU-DOMINIO.com/</loc></url>
-  <url><loc>https://TU-DOMINIO.com/la-camper</loc></url>
-  <url><loc>https://TU-DOMINIO.com/cami-de-cavalls</loc></url>
-  <url><loc>https://TU-DOMINIO.com/como-funciona</loc></url>
-  <url><loc>https://TU-DOMINIO.com/sobre</loc></url>
-  <url><loc>https://TU-DOMINIO.com/reservar</loc></url>
-  <url><loc>https://TU-DOMINIO.com/aviso-legal</loc></url>
-  <url><loc>https://TU-DOMINIO.com/privacidad</loc></url>
-  <url><loc>https://TU-DOMINIO.com/cookies</loc></url>
+  <url><loc>https://www.camperexperiencemenorca.com/</loc></url>
+  <url><loc>https://www.camperexperiencemenorca.com/la-camper</loc></url>
+  <url><loc>https://www.camperexperiencemenorca.com/cami-de-cavalls</loc></url>
+  <url><loc>https://www.camperexperiencemenorca.com/como-funciona</loc></url>
+  <url><loc>https://www.camperexperiencemenorca.com/sobre</loc></url>
+  <url><loc>https://www.camperexperiencemenorca.com/reservar</loc></url>
+  <url><loc>https://www.camperexperiencemenorca.com/aviso-legal</loc></url>
+  <url><loc>https://www.camperexperiencemenorca.com/privacidad</loc></url>
+  <url><loc>https://www.camperexperiencemenorca.com/cookies</loc></url>
 </urlset>

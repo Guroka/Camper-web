@@ -102,6 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Menorca a tu ritmo, sin hotel y sin prisa. Te recogemos en el aeropuerto y te entregamos la camper lista para vivir la isla.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE.url}/` },
       { name: "twitter:card", content: "summary_large_image" },
       // TODO: añadir og:image con una foto real cuando esté definida la URL de producción.
     ],
@@ -126,22 +127,54 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
           name: "Camper Experience Menorca",
+          url: `${SITE.url}/`,
           telephone: SITE.phoneDisplay,
           email: SITE.email,
           address: {
             "@type": "PostalAddress",
-            addressLocality: "Binibeca Vell",
-            addressRegion: "Menorca",
+            addressLocality: "Sant Lluís",
+            addressRegion: "Illes Balears",
+            postalCode: "07711",
             addressCountry: "ES",
-            // TODO: completar dirección postal exacta (calle y código postal) cuando Rubén la confirme.
+            // TODO: completar dirección postal exacta (calle) cuando Rubén la confirme.
           },
+          openingHoursSpecification: [
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday",
+              ],
+              opens: "08:00",
+              closes: "14:00",
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday",
+              ],
+              opens: "16:00",
+              closes: "20:00",
+            },
+          ],
           sameAs: [SITE.instagram],
           aggregateRating: {
             "@type": "AggregateRating",
             ratingValue: SITE.googleRating.replace(",", "."),
             reviewCount: SITE.googleReviewCount,
           },
-          // TODO: añadir URL de producción, coordenadas y horario cuando estén confirmados.
+          // TODO: añadir coordenadas (geo) cuando estén confirmadas.
         }),
       },
     ],

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Section, SectionTitle } from "@/components/section";
+import { SITE } from "@/components/site-data";
 
 function LegalPage({
   title,
@@ -49,7 +50,9 @@ export const Route = createFileRoute("/aviso-legal")({
         name: "description",
         content: "Aviso legal de Camper Experience Menorca.",
       },
+      { property: "og:url", content: `${SITE.url}/aviso-legal` },
     ],
+    links: [{ rel: "canonical", href: `${SITE.url}/aviso-legal` }],
   }),
   component: () => (
     <LegalPage

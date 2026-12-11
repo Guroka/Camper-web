@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Section, SectionTitle } from "@/components/section";
+import { SITE } from "@/components/site-data";
 
 export const Route = createFileRoute("/privacidad")({
   head: () => ({
@@ -9,7 +10,9 @@ export const Route = createFileRoute("/privacidad")({
         name: "description",
         content: "Política de privacidad de Camper Experience Menorca.",
       },
+      { property: "og:url", content: `${SITE.url}/privacidad` },
     ],
+    links: [{ rel: "canonical", href: `${SITE.url}/privacidad` }],
   }),
   component: () => (
     <Section variant="cream" className="!py-16 lg:!py-20">

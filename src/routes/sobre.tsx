@@ -27,8 +27,10 @@ export const Route = createFileRoute("/sobre")({
           "Un negocio local de Binibeca Vell, valorado con 5,0★ en Google, que te recoge en el aeropuerto y te asesora durante todo tu viaje.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE.url}/sobre` },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: `${SITE.url}/sobre` }],
   }),
   component: Sobre,
 });
