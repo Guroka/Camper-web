@@ -4,9 +4,7 @@ import { Section, SectionEyebrow, SectionTitle, Lead } from "@/components/sectio
 import { Reveal } from "@/components/reveal";
 import { PhotoFrame } from "@/components/photo-frame";
 import { SITE } from "@/components/site-data";
-
-// TODO: Rubén elige 2–3 reseñas literales de Google (nombre, mes/año y texto exacto).
-const REVIEWS: { name: string; date: string; text: string }[] = [];
+import { REVIEWS } from "@/lib/reviews";
 
 export const Route = createFileRoute("/sobre")({
   head: () => ({
@@ -130,7 +128,7 @@ function Sobre() {
           <div className="mx-auto mt-8 grid max-w-5xl gap-4 md:grid-cols-3">
             {REVIEWS.slice(0, 3).map((r) => (
               <article
-                key={`${r.name}-${r.date}`}
+                key={r.name}
                 className="rounded-2xl border border-slate/10 bg-card p-6 text-left shadow-sm"
               >
                 <p className="text-sm text-terracota" aria-label="5 de 5 estrellas">
@@ -143,7 +141,8 @@ function Sobre() {
                   </span>
                   <div>
                     <p className="text-sm font-medium text-slate">{r.name}</p>
-                    <p className="text-xs text-muted-foreground">{r.date}</p>
+                    {r.date ? <p className="text-xs text-muted-foreground">{r.date}</p> : null}
+                    {r.note ? <p className="text-xs text-muted-foreground">{r.note}</p> : null}
                   </div>
                 </div>
               </article>
