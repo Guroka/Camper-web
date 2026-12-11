@@ -171,8 +171,8 @@ function Index() {
                 alt="Camper Fiat Ducato de Camper Experience Menorca aparcada junto a una cala de Menorca"
                 label="Fiat Ducato restaurada · lista para vivir la isla"
                 src="/fotos/inicio-camper-cala.webp"
-                width={1560}
-                height={1040}
+                width={1200}
+                height={800}
                 className="mx-auto w-full max-w-[560px] lg:max-w-none"
                 imgClassName="object-[25%_75%]"
                 zoomOnHover={false}
