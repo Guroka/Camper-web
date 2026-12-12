@@ -145,8 +145,7 @@ function Index() {
             className="absolute inset-0 h-full w-full object-cover object-[center_45%]"
           />
         )}
-        <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(31,42,46,0.97)_0%,rgba(31,42,46,0.94)_40%,rgba(31,42,46,0.90)_72%,rgba(31,42,46,0.55)_84%,rgba(31,42,46,0.15)_95%,rgba(31,42,46,0.04)_100%)] lg:bg-[linear-gradient(90deg,rgba(31,42,46,0.05)_0%,rgba(31,42,46,0.30)_25%,rgba(31,42,46,0.85)_42%,rgba(31,42,46,0.93)_52%,rgba(31,42,46,0.97)_100%)]" />
-        <div className="absolute inset-0 sand-grain opacity-15" />
+        <div className="absolute inset-0 bg-slate/55 lg:bg-slate/45" />
         <div className="relative mx-auto flex w-full max-w-6xl items-end px-4 pb-40 pt-16 sm:px-6 sm:pb-32 sm:pt-20 lg:items-center lg:py-24">
           <div className="ml-auto w-full lg:max-w-[560px]">
             <motion.span
@@ -162,7 +161,7 @@ function Index() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.05 }}
-              className="mt-5 font-display text-4xl font-semibold leading-[1.08] text-white sm:text-5xl lg:text-6xl"
+              className="mt-5 font-display text-4xl font-semibold leading-[1.08] text-white [text-shadow:0_2px_4px_rgba(0,0,0,0.45),0_2px_16px_rgba(0,0,0,0.35)] sm:text-5xl lg:text-6xl"
             >
               Menorca a tu ritmo: tú eliges la cala, la camper te lleva
             </motion.h1>
@@ -170,7 +169,7 @@ function Index() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.15 }}
-              className="mt-5 max-w-xl text-lg leading-relaxed text-white/70"
+              className="mt-5 max-w-xl text-lg leading-relaxed text-white/70 [text-shadow:0_1px_3px_rgba(0,0,0,0.5),0_2px_12px_rgba(0,0,0,0.4)]"
             >
               Sin hotel, sin horarios y sin prisa. Te recogemos en el aeropuerto y te entregamos la
               camper lista para vivir la isla.
@@ -191,8 +190,11 @@ function Index() {
               className="mt-8 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2"
             >
               {VENTAJAS.map((v) => (
-                <li key={v.text} className="flex items-center gap-2.5 text-sm text-white/80">
-                  <v.icon className="h-4 w-4 shrink-0 text-terracota-hover" />
+                <li
+                  key={v.text}
+                  className="flex items-center gap-2.5 text-sm text-white/80 [text-shadow:0_1px_3px_rgba(0,0,0,0.55)]"
+                >
+                  <v.icon className="h-4 w-4 shrink-0 text-terracota-hover drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]" />
                   {v.text}
                 </li>
               ))}
