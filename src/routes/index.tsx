@@ -11,7 +11,6 @@ import {
   Check,
 } from "lucide-react";
 import { CtaButton, CtaMicrocopy } from "@/components/cta-button";
-import { PhotoFrame } from "@/components/photo-frame";
 import { Section, SectionEyebrow, SectionTitle, Lead } from "@/components/section";
 import { Reveal, RevealGroup, itemVariants } from "@/components/reveal";
 import { SITE } from "@/components/site-data";
@@ -117,7 +116,7 @@ function Index() {
   return (
     <>
       {/* Hero */}
-      <div className="relative overflow-hidden bg-slate">
+      <div className="relative flex min-h-[125svh] overflow-hidden bg-slate lg:min-h-[calc(100svh-4.5rem)]">
         {showVideo ? (
           <video
             autoPlay
@@ -129,7 +128,7 @@ function Index() {
             onCanPlay={() => setVideoReady(true)}
             onError={() => setVideoFailed(true)}
             className={
-              "absolute inset-0 hidden h-full w-full object-cover object-[center_45%] transition-opacity duration-700 ease-out sm:block " +
+              "absolute inset-0 h-full w-full object-cover object-[center_45%] transition-opacity duration-700 ease-out " +
               (videoReady ? "opacity-100" : "opacity-0")
             }
           >
@@ -143,82 +142,61 @@ function Index() {
             height={1200}
             decoding="async"
             fetchPriority="high"
-            className="absolute inset-0 hidden h-full w-full object-cover object-[center_45%] sm:block"
+            className="absolute inset-0 h-full w-full object-cover object-[center_45%]"
           />
         )}
-        <div className="absolute inset-0 bg-slate sm:bg-transparent sm:bg-[linear-gradient(90deg,rgba(31,42,46,0.92)_0%,rgba(31,42,46,0.90)_38%,rgba(31,42,46,0.50)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(31,42,46,0.97)_0%,rgba(31,42,46,0.94)_40%,rgba(31,42,46,0.90)_72%,rgba(31,42,46,0.55)_84%,rgba(31,42,46,0.15)_95%,rgba(31,42,46,0.04)_100%)] lg:bg-[linear-gradient(90deg,rgba(31,42,46,0.05)_0%,rgba(31,42,46,0.30)_25%,rgba(31,42,46,0.85)_42%,rgba(31,42,46,0.93)_52%,rgba(31,42,46,0.97)_100%)]" />
         <div className="absolute inset-0 sand-grain opacity-15" />
-        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
-          <div className="grid items-center gap-10 lg:grid-cols-2">
-            <div>
-              <motion.span
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs text-white/75"
-              >
-                <span className="text-terracota-hover">★</span>
-                {SITE.googleRating} en Google · {SITE.googleReviewCount} reseñas
-              </motion.span>
-              <motion.h1
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.05 }}
-                className="mt-5 font-display text-4xl font-semibold leading-[1.08] text-white sm:text-5xl lg:text-6xl"
-              >
-                Menorca a tu ritmo: tú eliges la cala, la camper te lleva
-              </motion.h1>
-              <motion.p
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.15 }}
-                className="mt-5 max-w-xl text-lg leading-relaxed text-white/70"
-              >
-                Sin hotel, sin horarios y sin prisa. Te recogemos en el aeropuerto y te entregamos
-                la camper lista para vivir la isla.
-              </motion.p>
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.25 }}
-                className="mt-8 flex flex-col items-start gap-2"
-              >
-                <CtaButton className="px-8 py-3.5 text-base" />
-                <CtaMicrocopy className="text-white/55" />
-              </motion.div>
-              <motion.ul
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.4 }}
-                className="mt-8 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2"
-              >
-                {VENTAJAS.map((v) => (
-                  <li key={v.text} className="flex items-center gap-2.5 text-sm text-white/80">
-                    <v.icon className="h-4 w-4 shrink-0 text-terracota-hover" />
-                    {v.text}
-                  </li>
-                ))}
-              </motion.ul>
-            </div>
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="flex items-center justify-center"
+        <div className="relative mx-auto flex w-full max-w-6xl items-end px-4 pb-40 pt-16 sm:px-6 sm:pb-32 sm:pt-20 lg:items-center lg:py-24">
+          <div className="ml-auto w-full lg:max-w-[560px]">
+            <motion.span
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs text-white/75"
             >
-              <PhotoFrame
-                aspect="wide"
-                alt="Camper Fiat Ducato de Camper Experience Menorca aparcada junto a una cala de Menorca"
-                label="Fiat Ducato restaurada · lista para vivir la isla"
-                src="/fotos/inicio-camper-cala.webp"
-                width={1200}
-                height={800}
-                className="mx-auto w-full max-w-[560px] lg:max-w-none"
-                imgClassName="object-[25%_75%]"
-                zoomOnHover={false}
-                priority
-              />
+              <span className="text-terracota-hover">★</span>
+              {SITE.googleRating} en Google · {SITE.googleReviewCount} reseñas
+            </motion.span>
+            <motion.h1
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.05 }}
+              className="mt-5 font-display text-4xl font-semibold leading-[1.08] text-white sm:text-5xl lg:text-6xl"
+            >
+              Menorca a tu ritmo: tú eliges la cala, la camper te lleva
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.15 }}
+              className="mt-5 max-w-xl text-lg leading-relaxed text-white/70"
+            >
+              Sin hotel, sin horarios y sin prisa. Te recogemos en el aeropuerto y te entregamos la
+              camper lista para vivir la isla.
+            </motion.p>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.25 }}
+              className="mt-8 flex flex-col items-start gap-2"
+            >
+              <CtaButton className="px-8 py-3.5 text-base" />
+              <CtaMicrocopy className="text-white/55" />
             </motion.div>
+            <motion.ul
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="mt-8 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2"
+            >
+              {VENTAJAS.map((v) => (
+                <li key={v.text} className="flex items-center gap-2.5 text-sm text-white/80">
+                  <v.icon className="h-4 w-4 shrink-0 text-terracota-hover" />
+                  {v.text}
+                </li>
+              ))}
+            </motion.ul>
           </div>
         </div>
       </div>
