@@ -153,8 +153,8 @@ function Index() {
             className="absolute inset-0 h-full w-full object-cover object-[center_45%]"
           />
         )}
-        <div className="absolute inset-0 bg-slate/55 lg:bg-slate/45" />
-        <div className="relative mx-auto flex w-full max-w-6xl items-end px-4 pb-40 pt-16 sm:px-6 sm:pb-32 sm:pt-20 lg:items-center lg:py-24">
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(31,42,46,0.95)_0%,rgba(31,42,46,0.90)_38%,rgba(31,42,46,0.85)_52%,rgba(31,42,46,0.45)_64%,rgba(31,42,46,0.18)_78%,rgba(31,42,46,0.05)_92%,rgba(31,42,46,0.02)_100%)] lg:bg-none lg:bg-slate/45" />
+        <div className="relative mx-auto flex w-full max-w-6xl items-start px-4 pb-40 pt-8 sm:px-6 sm:pb-32 sm:pt-12 lg:items-center lg:py-24">
           <div className="ml-auto w-full lg:max-w-[560px]">
             <motion.span
               initial={{ opacity: 0, y: 16 }}
@@ -195,7 +195,7 @@ function Index() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="mt-8 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2"
+              className="mt-8 hidden grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2 lg:grid"
             >
               {VENTAJAS.map((v) => (
                 <li
