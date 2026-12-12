@@ -95,6 +95,10 @@ const SERVICIOS = [
 const HERO_VIDEO_DESKTOP = "/video/portada-hd.mp4";
 const HERO_VIDEO_MOBILE = "/video/portada.mp4";
 
+// Espacio inferior del hero en móvil: es la franja donde se ve la camper del vídeo.
+// Cambia solo este valor (por ejemplo "12rem" o "18rem") para ajustar esa franja.
+const HERO_MOBILE_BOTTOM_SPACE = "15rem";
+
 // El vídeo del hero es decorativo: no se carga si el usuario pide menos movimiento
 // o tiene el ahorro de datos activado. En ese caso se queda la foto de siempre.
 // El archivo se decide una sola vez, antes de montar el vídeo, para no descargar el otro.
@@ -124,7 +128,7 @@ function Index() {
   return (
     <>
       {/* Hero */}
-      <div className="relative flex min-h-[125svh] overflow-hidden bg-slate lg:min-h-[calc(100svh-4.5rem)]">
+      <div className="relative flex overflow-hidden bg-slate lg:min-h-[calc(100svh-4.5rem)]">
         {showVideo ? (
           <video
             autoPlay
@@ -153,8 +157,11 @@ function Index() {
             className="absolute inset-0 h-full w-full object-cover object-[center_45%]"
           />
         )}
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(31,42,46,0.95)_0%,rgba(31,42,46,0.90)_38%,rgba(31,42,46,0.85)_52%,rgba(31,42,46,0.45)_64%,rgba(31,42,46,0.18)_78%,rgba(31,42,46,0.05)_92%,rgba(31,42,46,0.02)_100%)] lg:bg-none lg:bg-slate/45" />
-        <div className="relative mx-auto flex w-full max-w-6xl items-start px-4 pb-40 pt-8 sm:px-6 sm:pb-32 sm:pt-12 lg:items-center lg:py-24">
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(31,42,46,0.95)_0%,rgba(31,42,46,0.93)_40%,rgba(31,42,46,0.91)_60%,rgba(31,42,46,0.85)_66%,rgba(31,42,46,0.50)_70%,rgba(31,42,46,0.22)_75%,rgba(31,42,46,0.08)_82%,rgba(31,42,46,0.03)_92%,rgba(31,42,46,0.02)_100%)] lg:bg-none lg:bg-slate/45" />
+        <div
+          className="relative mx-auto flex w-full max-w-6xl items-start px-4 pt-8 pb-[var(--hero-bottom-space)] sm:px-6 sm:pt-12 lg:items-center lg:py-24"
+          style={{ "--hero-bottom-space": HERO_MOBILE_BOTTOM_SPACE } as React.CSSProperties}
+        >
           <div className="ml-auto w-full lg:max-w-[560px]">
             <motion.span
               initial={{ opacity: 0, y: 16 }}
