@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import {
@@ -92,20 +93,59 @@ const SERVICIOS = [
   },
 ];
 
+// El vídeo del hero es decorativo: no se carga si el usuario pide menos movimiento
+// o tiene el ahorro de datos activado. En ese caso se queda la foto de siempre.
+function useHeroVideoAllowed() {
+  const [allowed, setAllowed] = useState(false);
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } })
+      .connection;
+    setAllowed(!reduceMotion && !connection?.saveData);
+  }, []);
+
+  return allowed;
+}
+
 function Index() {
+  const videoAllowed = useHeroVideoAllowed();
+  const [videoReady, setVideoReady] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
+  const showVideo = videoAllowed && !videoFailed;
+
   return (
     <>
       {/* Hero */}
       <div className="relative overflow-hidden bg-slate">
-        <img
-          src="/fotos/vista-mar-interior-camper.webp"
-          alt="Vista del mar desde el interior de la camper"
-          width={1600}
-          height={1200}
-          decoding="async"
-          fetchPriority="high"
-          className="absolute inset-0 hidden h-full w-full object-cover object-[center_45%] sm:block"
-        />
+        {showVideo ? (
+          <video
+            autoPlay
+            muted
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            tabIndex={-1}
+            onCanPlay={() => setVideoReady(true)}
+            onError={() => setVideoFailed(true)}
+            className={
+              "absolute inset-0 hidden h-full w-full object-cover object-[center_45%] transition-opacity duration-700 ease-out sm:block " +
+              (videoReady ? "opacity-100" : "opacity-0")
+            }
+          >
+            <source src="/video/portada.mp4" type="video/mp4" />
+          </video>
+        ) : (
+          <img
+            src="/fotos/vista-mar-interior-camper.webp"
+            alt="Vista del mar desde el interior de la camper"
+            width={1600}
+            height={1200}
+            decoding="async"
+            fetchPriority="high"
+            className="absolute inset-0 hidden h-full w-full object-cover object-[center_45%] sm:block"
+          />
+        )}
         <div className="absolute inset-0 bg-slate sm:bg-transparent sm:bg-[linear-gradient(90deg,rgba(31,42,46,0.92)_0%,rgba(31,42,46,0.90)_38%,rgba(31,42,46,0.50)_100%)]" />
         <div className="absolute inset-0 sand-grain opacity-15" />
         <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
