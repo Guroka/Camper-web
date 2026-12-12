@@ -92,26 +92,34 @@ const SERVICIOS = [
   },
 ];
 
+const HERO_VIDEO_DESKTOP = "/video/portada-hd.mp4";
+const HERO_VIDEO_MOBILE = "/video/portada.mp4";
+
 // El vídeo del hero es decorativo: no se carga si el usuario pide menos movimiento
 // o tiene el ahorro de datos activado. En ese caso se queda la foto de siempre.
-function useHeroVideoAllowed() {
-  const [allowed, setAllowed] = useState(false);
+// El archivo se decide una sola vez, antes de montar el vídeo, para no descargar el otro.
+function useHeroVideoSource() {
+  const [src, setSrc] = useState<string | null>(null);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } })
       .connection;
-    setAllowed(!reduceMotion && !connection?.saveData);
+    if (reduceMotion || connection?.saveData) return;
+
+    setSrc(
+      window.matchMedia("(min-width: 1024px)").matches ? HERO_VIDEO_DESKTOP : HERO_VIDEO_MOBILE,
+    );
   }, []);
 
-  return allowed;
+  return src;
 }
 
 function Index() {
-  const videoAllowed = useHeroVideoAllowed();
+  const videoSrc = useHeroVideoSource();
   const [videoReady, setVideoReady] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
-  const showVideo = videoAllowed && !videoFailed;
+  const showVideo = videoSrc !== null && !videoFailed;
 
   return (
     <>
@@ -132,7 +140,7 @@ function Index() {
               (videoReady ? "opacity-100" : "opacity-0")
             }
           >
-            <source src="/video/portada.mp4" type="video/mp4" />
+            <source src={videoSrc} type="video/mp4" />
           </video>
         ) : (
           <img
