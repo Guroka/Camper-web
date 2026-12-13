@@ -19,7 +19,7 @@ export function Logo({ className, variant = "light" }: LogoProps) {
       className={cn("group inline-flex items-center gap-2.5", className)}
       aria-label="Camper Experience Menorca — inicio"
     >
-      <img src="/logo/logo-icono.svg" alt="" aria-hidden="true" className="h-9 w-auto" />
+      <img src="/logo/logo-icono.svg" alt="" aria-hidden="true" className="h-10 w-auto lg:h-12" />
       <span className="flex flex-col leading-none">
         <span
           className="font-display text-[1.05rem] font-semibold tracking-wide"

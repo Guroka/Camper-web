@@ -124,7 +124,7 @@ function Index() {
   return (
     <>
       {/* Hero */}
-      <div className="relative flex flex-col overflow-hidden bg-slate lg:min-h-[calc(100svh-4.5rem)] lg:flex-row">
+      <div className="relative flex flex-col overflow-hidden bg-slate lg:min-h-[calc(100svh-5rem)] lg:flex-row">
         {/* En móvil el vídeo va debajo del texto, en su propio recuadro 16:9.
             En escritorio sigue siendo el fondo a pantalla completa. */}
         <div className="relative order-2 w-full bg-slate lg:absolute lg:inset-0">

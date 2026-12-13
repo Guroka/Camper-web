@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { Menu, X, Star } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Logo } from "./logo";
 import { CtaButton } from "./cta-button";
-import { NAV_ITEMS, SITE } from "./site-data";
+import { NAV_ITEMS } from "./site-data";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
@@ -32,13 +32,13 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:py-4">
         <Logo variant="light" />
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-0.5 lg:flex">
           {NAV_ITEMS.filter((i) => i.to !== "/").map((item) => (
             <Link
               key={item.to}
               to={item.to}
               className={cn(
-                "rounded-full px-3 py-2 text-sm font-medium transition-colors",
+                "rounded-full px-2.5 py-2 text-sm font-medium transition-colors",
                 "text-white/75 hover:text-white",
                 location.pathname === item.to && "text-white",
               )}
@@ -49,8 +49,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
-          <ExternalGoogleBadge className="hidden xl:inline-flex" />
+        <div className="hidden items-center lg:flex">
           <CtaButton variant="primary" className="shrink-0 px-5 py-2.5" />
         </div>
 
@@ -82,31 +81,12 @@ export function SiteHeader() {
                 </Link>
               ))}
             </nav>
-            <div className="mt-4 flex flex-col gap-3">
+            <div className="mt-4">
               <CtaButton variant="primary" className="w-full" />
-              <ExternalGoogleBadge className="justify-center" />
             </div>
           </div>
         </div>
       )}
     </header>
-  );
-}
-
-function ExternalGoogleBadge({ className }: { className?: string }) {
-  return (
-    <a
-      href={SITE.googleReviewsUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn(
-        "inline-flex items-center gap-1.5 text-xs text-white/70 transition-colors hover:text-white",
-        className,
-      )}
-    >
-      <Star className="h-3.5 w-3.5 fill-terracota text-terracota" />
-      <span className="font-semibold">{SITE.googleRating}</span>
-      <span className="text-white/50">· {SITE.googleReviewCount} reseñas</span>
-    </a>
   );
 }
