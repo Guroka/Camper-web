@@ -36,7 +36,7 @@ export const Route = createFileRoute("/cami-de-cavalls")({
 
 const TEMPORADAS = [
   { rango: "1 de abril – 31 de mayo", nota: "Primavera, flores y clima suave" },
-  { rango: "20 de septiembre – 30 de octubre", nota: "Otoño, luz dorada y menos calor" },
+  { rango: "20 de septiembre – 30 de noviembre", nota: "Otoño, luz dorada y menos calor" },
 ];
 
 const PASOS = [
@@ -77,6 +77,9 @@ function CamiDeCavalls() {
               Haces las etapas caminando y nosotros movemos la camper hasta el final de cada etapa.
               Para los que vienen a caminar de verdad.
             </Lead>
+            <span className="mt-4 inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs text-white/75">
+              Disponible del 20 de septiembre al 31 de mayo.
+            </span>
             <div className="mt-8 flex flex-col items-start gap-2">
               <CtaButton className="px-8 py-3.5 text-base" />
               <CtaMicrocopy className="text-white/55" />
@@ -139,8 +142,7 @@ function CamiDeCavalls() {
           <SectionEyebrow>Disponibilidad</SectionEyebrow>
           <SectionTitle>La mejor época para caminar</SectionTitle>
           <Lead className="mt-4">
-            Disponible del 1 de abril al 31 de mayo y del 20 de septiembre al 30 de octubre. Fuera
-            del calor del verano, con mejor clima para caminar y mejores precios.
+            Del 1 de abril al 31 de mayo o del 20 de septiembre al 30 de noviembre.
           </Lead>
         </div>
         <RevealGroup className="grid gap-4 md:grid-cols-2">
