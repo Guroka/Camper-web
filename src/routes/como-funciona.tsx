@@ -78,18 +78,34 @@ const NOTA =
 
 const DESCUBRIENDO = [
   {
+    src: "/fotos/descubriendo-1.webp",
+    alt: "Piedra y leyenda de Menorca",
+    width: 1200,
+    height: 900,
     title: "Una isla de piedra y leyenda",
     text: "Desde 2023, Menorca es Patrimonio Mundial de la UNESCO por su cultura talayótica: más de 1.500 yacimientos prehistóricos repartidos por la isla. Las taulas, grandes piedras en forma de T, solo existen aquí. No te pierdas la Naveta des Tudons, cerca de Ciutadella, ni el poblado de Torre d'en Galmés.",
   },
   {
+    src: "/fotos/descubriendo-2.webp",
+    alt: "Cala de Menorca",
+    width: 1200,
+    height: 900,
     title: "Calas del norte, calas del sur",
     text: "En el norte, la costa es más salvaje, con roca oscura, arena dorada o rojiza y calas como Cavalleria o Pregonda. En el sur, la arena es blanca, el agua turquesa y los pinares llegan hasta el mar, como en Macarella, Turqueta o Cala Mitjana. En verano, a algunas calas del sur se llega a pie: para Macarella, por ejemplo, puedes aparcar en Cala Galdana y seguir andando por el camino de la costa.",
   },
   {
+    src: "/fotos/descubriendo-3.webp",
+    alt: "Comida de Menorca",
+    width: 1200,
+    height: 900,
     title: "Menorca también se come",
     text: "El queso Mahón-Menorca con denominación de origen, la caldereta de langosta de Fornells, la sobrasada y un gin de Mahón que se destila desde la época británica. Y la salsa mahonesa, que lleva el nombre de la isla.",
   },
   {
+    src: "/fotos/descubriendo-4.webp",
+    alt: "Fiestas a caballo en Menorca",
+    width: 1200,
+    height: 1600,
     title: "Fiestas a caballo",
     text: "En verano, los pueblos celebran sus fiestas patronales con el jaleo, cuando los caballos se alzan entre la gente al ritmo de la música. Las más famosas son las de Sant Joan, en Ciutadella, en junio.",
   },
@@ -141,12 +157,13 @@ function ComoFunciona() {
           </div>
           <Reveal className="hidden lg:block">
             <PhotoFrame
-              aspect="portrait"
-              alt="Camino empedrado de Binibeca Vell, en Menorca"
+              aspect="wide"
+              alt="Una persona en la camper"
               label="Te recogemos y te llevamos a la camper"
-              src="/fotos/01_hero_como_funciona_cami_vell_biniancolla.webp"
-              width={1600}
-              height={1200}
+              src="/fotos/camper-chica.webp"
+              width={720}
+              height={540}
+              priority
             />
           </Reveal>
         </div>
@@ -197,6 +214,15 @@ function ComoFunciona() {
               variants={itemVariants}
               className="overflow-hidden rounded-2xl border border-slate/10 bg-card transition-all duration-300 hover:-translate-y-1 hover:border-terracota/40 hover:shadow-lg"
             >
+              <img
+                src={d.src}
+                alt={d.alt}
+                width={d.width}
+                height={d.height}
+                loading="lazy"
+                decoding="async"
+                className="aspect-[2/1] w-full object-cover"
+              />
               <div className="p-6">
                 <h3 className="font-display text-xl font-semibold text-slate">{d.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{d.text}</p>
@@ -234,8 +260,18 @@ function ComoFunciona() {
       </Section>
 
       {/* CTA */}
-      <Section variant="slate">
-        <div className="mx-auto max-w-2xl text-center">
+      <Section variant="slate" className="relative overflow-hidden">
+        <img
+          src="/fotos/como-funciona.webp"
+          alt="Una mesa con botellas"
+          width={1536}
+          height={640}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-slate/80" />
+        <div className="relative mx-auto max-w-2xl text-center">
           <h2 className="font-display text-3xl font-semibold text-white sm:text-4xl">
             Cuéntanos cuántos días tienes y qué te apetece y te ayudamos a trazar tu ruta.
           </h2>
