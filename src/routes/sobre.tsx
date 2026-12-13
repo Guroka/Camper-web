@@ -55,12 +55,15 @@ function Sobre() {
             </div>
           </div>
           <Reveal>
+            {/* TODO: revisar el alt de la foto de entrada: no puedo ver la imagen. */}
             <PhotoFrame
               aspect="portrait"
-              alt="Rubén de Camper Experience Menorca junto a la camper"
+              alt="Persona junto al mar al atardecer"
               label="Rubén, de Camper Experience Menorca"
-              width={1200}
-              height={1500}
+              src="/fotos/conocemos.webp"
+              width={1024}
+              height={1536}
+              priority
             />
           </Reveal>
         </div>
@@ -94,13 +97,15 @@ function Sobre() {
             </div>
           </div>
           <Reveal className="lg:pt-16">
+            {/* TODO: revisar el alt de la segunda foto: no puedo ver la imagen. */}
             <PhotoFrame
               aspect="portrait"
-              alt="Camper de Camper Experience Menorca aparcada junto al mar en Menorca"
+              alt="Rubén, de Camper Experience Menorca"
               label="Binibeca Vell · Menorca"
-              src="/fotos/sobre-camper-mar.webp"
-              width={1140}
-              height={996}
+              src="/fotos/ruben.webp"
+              width={1200}
+              height={900}
+              imgClassName="object-[30%_50%]"
             />
           </Reveal>
         </div>
