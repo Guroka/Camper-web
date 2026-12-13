@@ -87,12 +87,13 @@ function CamiDeCavalls() {
           </div>
           <Reveal>
             <PhotoFrame
-              aspect="portrait"
-              alt="Sendero del Camí de Cavalls junto al mar en Menorca"
+              aspect="wide"
+              alt="El Camí de Cavalls en Menorca"
               label="El Camí de Cavalls, etapa a etapa"
-              src="/fotos/cami-sendero.webp"
-              width={1020}
-              height={1360}
+              src="/fotos/cami-de-cavalls.webp"
+              width={624}
+              height={368}
+              priority
             />
           </Reveal>
         </div>
@@ -136,6 +137,28 @@ function CamiDeCavalls() {
         </RevealGroup>
       </Section>
 
+      {/* Mapa */}
+      <Section variant="cream">
+        <h2 className="sr-only">Mapa de Menorca</h2>
+        <a
+          href="/fotos/mapa.webp"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mb-3 inline-flex items-center gap-1.5 text-sm font-semibold text-terracota hover:text-terracota-hover lg:hidden"
+        >
+          Abrir el mapa en grande →
+        </a>
+        <img
+          src="/fotos/mapa.webp"
+          alt="Mapa de Menorca"
+          width={1600}
+          height={1000}
+          loading="lazy"
+          decoding="async"
+          className="h-auto w-full"
+        />
+      </Section>
+
       {/* Temporadas */}
       <Section variant="cream-soft">
         <div className="mb-10 max-w-2xl">
@@ -163,8 +186,18 @@ function CamiDeCavalls() {
       </Section>
 
       {/* CTA */}
-      <Section variant="slate">
-        <div className="mx-auto max-w-2xl text-center">
+      <Section variant="slate" className="relative overflow-hidden">
+        <img
+          src="/fotos/camino.webp"
+          alt="Camino en Menorca"
+          width={1024}
+          height={576}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-slate/80" />
+        <div className="relative mx-auto max-w-2xl text-center">
           <h2 className="font-display text-3xl font-semibold text-white sm:text-4xl">
             ¿Te vienes a caminar la isla?
           </h2>
