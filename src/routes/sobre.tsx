@@ -42,11 +42,12 @@ function Sobre() {
           <div>
             <SectionEyebrow dark>Sobre nosotros</SectionEyebrow>
             <h1 className="font-display text-4xl font-semibold leading-tight text-white sm:text-5xl">
-              Un local que te trata como a un amigo que viene de visita
+              Viajar sin prisa, cuidando la isla
             </h1>
             <Lead dark className="mt-4">
-              No somos una agencia ni una flota. Somos un negocio de Binibeca Vell, con una sola
-              camper, que quiere que conozcas Menorca como la conocemos nosotros.
+              Camper Experience nace de las ganas de acercarse a la cultura y a la naturaleza de
+              Menorca de una forma sencilla, marcando tú el ritmo del viaje y eligiendo una vista
+              nueva para cada amanecer.
             </Lead>
             <div className="mt-8 flex flex-col items-start gap-2">
               <CtaButton className="px-8 py-3.5 text-base" />
@@ -102,6 +103,38 @@ function Sobre() {
               height={996}
             />
           </Reveal>
+        </div>
+      </Section>
+
+      {/* Turismo responsable */}
+      <Section variant="cream">
+        <div className="max-w-[65ch]">
+          <SectionTitle>Turismo responsable y sostenible</SectionTitle>
+          <p className="mt-6 text-base leading-relaxed text-slate/85">
+            Viajar en camper es una maravilla, pero no nos exime de cuidar la isla. Estos pequeños
+            grandes gestos marcan la diferencia:
+          </p>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-slate/85">
+            <li>
+              Aparca en zonas permitidas, sin acampar: nada de toldos, mesas ni sillas en la vía
+              pública.
+            </li>
+            <li>Vacía las aguas grises y negras solo en los puntos habilitados.</li>
+            <li>No dejes rastro: llévate tu basura y evita los plásticos.</li>
+            <li>Usa poca agua en las duchas de la playa y sin jabón.</li>
+            <li>Elige protector solar biodegradable y resistente al agua.</li>
+            <li>Accede a las playas por los caminos señalizados y no pises las dunas.</li>
+            <li>
+              No te lleves piedras, arena ni animales de recuerdo, y no hagas montones de piedras.
+            </li>
+            <li>No des de comer a peces ni aves.</li>
+            <li>
+              Respeta a los vecinos y a otros viajeros, y apoya el comercio y los productos locales.
+            </li>
+          </ul>
+          <p className="mt-6 text-base leading-relaxed text-slate/85">
+            Gracias por ayudarnos a que Menorca siga siendo un paraíso.
+          </p>
         </div>
       </Section>
 
