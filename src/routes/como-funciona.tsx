@@ -76,6 +76,25 @@ const PASOS = [
 const NOTA =
   "Si hay disponibilidad, adaptamos el horario a tu llegada y tu salida. El transporte del y al aeropuerto está incluido de 8:00 a 20:00.";
 
+const DESCUBRIENDO = [
+  {
+    title: "Una isla de piedra y leyenda",
+    text: "Desde 2023, Menorca es Patrimonio Mundial de la UNESCO por su cultura talayótica: más de 1.500 yacimientos prehistóricos repartidos por la isla. Las taulas, grandes piedras en forma de T, solo existen aquí. No te pierdas la Naveta des Tudons, cerca de Ciutadella, ni el poblado de Torre d'en Galmés.",
+  },
+  {
+    title: "Calas del norte, calas del sur",
+    text: "En el norte, la costa es más salvaje, con roca oscura, arena dorada o rojiza y calas como Cavalleria o Pregonda. En el sur, la arena es blanca, el agua turquesa y los pinares llegan hasta el mar, como en Macarella, Turqueta o Cala Mitjana. En verano, a algunas calas del sur se llega a pie: para Macarella, por ejemplo, puedes aparcar en Cala Galdana y seguir andando por el camino de la costa.",
+  },
+  {
+    title: "Menorca también se come",
+    text: "El queso Mahón-Menorca con denominación de origen, la caldereta de langosta de Fornells, la sobrasada y un gin de Mahón que se destila desde la época británica. Y la salsa mahonesa, que lleva el nombre de la isla.",
+  },
+  {
+    title: "Fiestas a caballo",
+    text: "En verano, los pueblos celebran sus fiestas patronales con el jaleo, cuando los caballos se alzan entre la gente al ritmo de la música. Las más famosas son las de Sant Joan, en Ciutadella, en junio.",
+  },
+];
+
 const FAQS = [
   {
     q: "¿Puedo dormir donde quiera?",
@@ -165,6 +184,28 @@ function ComoFunciona() {
         </Reveal>
       </Section>
 
+      {/* Descubriendo Menorca */}
+      <Section variant="cream">
+        <div className="mb-10 max-w-2xl">
+          <SectionTitle>Descubriendo Menorca</SectionTitle>
+          <Lead className="mt-3">Cultura, gastronomía y belleza</Lead>
+        </div>
+        <RevealGroup className="grid gap-4 md:grid-cols-2">
+          {DESCUBRIENDO.map((d) => (
+            <motion.article
+              key={d.title}
+              variants={itemVariants}
+              className="overflow-hidden rounded-2xl border border-slate/10 bg-card transition-all duration-300 hover:-translate-y-1 hover:border-terracota/40 hover:shadow-lg"
+            >
+              <div className="p-6">
+                <h3 className="font-display text-xl font-semibold text-slate">{d.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{d.text}</p>
+              </div>
+            </motion.article>
+          ))}
+        </RevealGroup>
+      </Section>
+
       {/* FAQs */}
       <Section variant="cream-soft">
         <div className="mb-10 max-w-2xl">
@@ -196,12 +237,8 @@ function ComoFunciona() {
       <Section variant="slate">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-display text-3xl font-semibold text-white sm:text-4xl">
-            ¿Tienes otra duda?
+            Cuéntanos cuántos días tienes y qué te apetece y te ayudamos a trazar tu ruta.
           </h2>
-          <p className="mt-4 text-white/70">
-            Escríbenos y te respondemos lo antes posible. Y si ya lo tienes claro, solicita tu
-            reserva.
-          </p>
           <p className="mt-4 text-sm text-white/70">
             <a
               href={`mailto:${SITE.email}`}
