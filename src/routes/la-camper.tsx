@@ -76,11 +76,12 @@ function LaCamper() {
           <Reveal>
             <PhotoFrame
               aspect="wide"
-              alt="Interior de madera de la camper Fiat Ducato restaurada"
+              alt="Fiat Ducato restaurada con alma de madera"
               label="Interior de madera, restaurada en 2022"
-              src="/fotos/camper-interior.webp"
-              width={1800}
-              height={1350}
+              src="/fotos/la-camper-1.webp"
+              width={1920}
+              height={1440}
+              priority
             />
           </Reveal>
         </div>
@@ -126,10 +127,11 @@ function LaCamper() {
               height: 1024,
             },
             {
-              alt: "Ducha exterior de la camper",
+              alt: "Mesa exterior de la camper",
               label: "Mesa exterior",
-              width: 1200,
-              height: 1200,
+              src: "/fotos/mesa-exterior.webp",
+              width: 720,
+              height: 540,
             },
             {
               alt: "Detalle del interior de madera",
