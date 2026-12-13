@@ -46,7 +46,7 @@ export const Route = createFileRoute("/la-camper")({
 
 const EQUIPAMIENTO = [
   { icon: Bed, label: "Cama de matrimonio", value: "180 × 135 cm (mesa + bancos convertibles)" },
-  { icon: Flame, label: "Cocina de gas", value: "Dos fuegos, cafetera moka y menaje completo" },
+  { icon: Flame, label: "Cocina a gas", value: "Un fuego, cafetera moka y menaje completo" },
   { icon: Refrigerator, label: "Nevera", value: "Para comer fresco cada día" },
   { icon: Droplets, label: "100 litros de agua", value: "Autonomía para varios días" },
   { icon: ShowerHead, label: "Ducha exterior", value: "Quitarte la sal cuando apetezca" },
@@ -62,7 +62,7 @@ function LaCamper() {
           <div>
             <SectionEyebrow dark>La camper</SectionEyebrow>
             <h1 className="font-display text-4xl font-semibold leading-tight text-white sm:text-5xl">
-              Una Fiat Ducato de 2011 restaurada con alma de madera
+              Fiat Ducato restaurada con alma de madera
             </h1>
             <Lead dark className="mt-4">
               Restaurada en 2022, con interior de madera y todo equipado para que tú solo tengas que
@@ -99,7 +99,7 @@ function LaCamper() {
           {[
             {
               alt: "Cama de matrimonio de la camper",
-              label: "Cama de matrimonio",
+              label: "Cama de matrimonio y ducha exterior",
               src: "/fotos/camper-cama.webp",
               width: 1350,
               height: 1800,
@@ -127,7 +127,7 @@ function LaCamper() {
             },
             {
               alt: "Ducha exterior de la camper",
-              label: "Ducha exterior",
+              label: "Mesa exterior",
               width: 1200,
               height: 1200,
             },
@@ -205,7 +205,7 @@ function LaCamper() {
               <h3 className="font-display text-xl font-semibold text-slate">Mascotas</h3>
             </div>
             <p className="mt-3 text-sm text-muted-foreground">
-              Las pequeñas y medianas son bienvenidas y viajan en transportín en la parte trasera.
+              Mascotas pequeñas y medianas son bienvenidas.
             </p>
           </Reveal>
           <Reveal className="rounded-2xl border border-slate/10 bg-card p-6" delay={0.16}>
