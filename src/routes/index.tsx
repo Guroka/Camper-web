@@ -158,13 +158,12 @@ function Index() {
           )}
           {/* Escritorio: capa uniforme sobre el vídeo de fondo, como antes. */}
           <div className="absolute inset-0 hidden lg:block lg:bg-slate/45" />
-          {/* Móvil: fundido de 4rem sobre el borde superior del vídeo. Los primeros
-              2rem van en fondo oscuro sólido y el resto se abre a transparente, así
-              el paso del bloque de texto al vídeo no corta en seco. */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-[linear-gradient(to_bottom,var(--slate)_0%,var(--slate)_50%,transparent_100%)] lg:hidden" />
+          {/* Móvil: sólo 1rem de degradado dentro del vídeo, para que el borde
+              superior no quede cortado en seco contra el fondo del texto. */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-4 bg-[linear-gradient(to_bottom,var(--slate)_0%,transparent_100%)] lg:hidden" />
         </div>
         {/* Bloque de texto: fondo oscuro sólido, sin vídeo detrás. */}
-        <div className="relative order-1 mx-auto flex w-full max-w-6xl items-start bg-slate px-4 pt-8 pb-8 sm:px-6 sm:pt-12 sm:pb-10 lg:items-center lg:bg-transparent lg:py-24">
+        <div className="relative order-1 mx-auto flex w-full max-w-6xl items-start bg-slate px-4 pt-8 pb-6 sm:px-6 sm:pt-12 lg:items-center lg:bg-transparent lg:py-24">
           <div className="ml-auto w-full lg:max-w-[560px]">
             <motion.span
               initial={{ opacity: 0, y: 16 }}
