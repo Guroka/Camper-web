@@ -95,10 +95,6 @@ const SERVICIOS = [
 const HERO_VIDEO_DESKTOP = "/video/portada-hd.mp4";
 const HERO_VIDEO_MOBILE = "/video/portada.mp4";
 
-// Espacio inferior del hero en móvil: es la franja donde se ve la camper del vídeo.
-// Cambia solo este valor (por ejemplo "12rem" o "18rem") para ajustar esa franja.
-const HERO_MOBILE_BOTTOM_SPACE = "15rem";
-
 // El vídeo del hero es decorativo: no se carga si el usuario pide menos movimiento
 // o tiene el ahorro de datos activado. En ese caso se queda la foto de siempre.
 // El archivo se decide una sola vez, antes de montar el vídeo, para no descargar el otro.
@@ -128,40 +124,47 @@ function Index() {
   return (
     <>
       {/* Hero */}
-      <div className="relative flex overflow-hidden bg-slate lg:min-h-[calc(100svh-4.5rem)]">
-        {showVideo ? (
-          <video
-            autoPlay
-            muted
-            playsInline
-            preload="auto"
-            aria-hidden="true"
-            tabIndex={-1}
-            onCanPlay={() => setVideoReady(true)}
-            onError={() => setVideoFailed(true)}
-            className={
-              "absolute inset-0 h-full w-full object-cover object-[center_45%] transition-opacity duration-700 ease-out " +
-              (videoReady ? "opacity-100" : "opacity-0")
-            }
-          >
-            <source src={videoSrc} type="video/mp4" />
-          </video>
-        ) : (
-          <img
-            src="/fotos/vista-mar-interior-camper.webp"
-            alt="Vista del mar desde el interior de la camper"
-            width={1600}
-            height={1200}
-            decoding="async"
-            fetchPriority="high"
-            className="absolute inset-0 h-full w-full object-cover object-[center_45%]"
-          />
-        )}
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(31,42,46,0.95)_0%,rgba(31,42,46,0.93)_40%,rgba(31,42,46,0.91)_60%,rgba(31,42,46,0.85)_66%,rgba(31,42,46,0.50)_70%,rgba(31,42,46,0.22)_75%,rgba(31,42,46,0.08)_82%,rgba(31,42,46,0.03)_92%,rgba(31,42,46,0.02)_100%)] lg:bg-none lg:bg-slate/45" />
-        <div
-          className="relative mx-auto flex w-full max-w-6xl items-start px-4 pt-8 pb-[var(--hero-bottom-space)] sm:px-6 sm:pt-12 lg:items-center lg:py-24"
-          style={{ "--hero-bottom-space": HERO_MOBILE_BOTTOM_SPACE } as React.CSSProperties}
-        >
+      <div className="relative flex flex-col overflow-hidden bg-slate lg:min-h-[calc(100svh-4.5rem)] lg:flex-row">
+        {/* En móvil el vídeo va debajo del texto, en su propio recuadro 16:9.
+            En escritorio sigue siendo el fondo a pantalla completa. */}
+        <div className="relative order-2 w-full bg-slate lg:absolute lg:inset-0">
+          {showVideo ? (
+            <video
+              autoPlay
+              muted
+              playsInline
+              preload="auto"
+              aria-hidden="true"
+              tabIndex={-1}
+              onCanPlay={() => setVideoReady(true)}
+              onError={() => setVideoFailed(true)}
+              className={
+                "aspect-video w-full object-cover object-center transition-opacity duration-700 ease-out lg:aspect-auto lg:h-full lg:object-[center_45%] " +
+                (videoReady ? "opacity-100" : "opacity-0")
+              }
+            >
+              <source src={videoSrc} type="video/mp4" />
+            </video>
+          ) : (
+            <img
+              src="/fotos/vista-mar-interior-camper.webp"
+              alt="Vista del mar desde el interior de la camper"
+              width={1600}
+              height={1200}
+              decoding="async"
+              fetchPriority="high"
+              className="aspect-video w-full object-cover object-center lg:aspect-auto lg:h-full lg:object-[center_45%]"
+            />
+          )}
+          {/* Escritorio: capa uniforme sobre el vídeo de fondo, como antes. */}
+          <div className="absolute inset-0 hidden lg:block lg:bg-slate/45" />
+          {/* Móvil: fundido de 4rem sobre el borde superior del vídeo. Los primeros
+              2rem van en fondo oscuro sólido y el resto se abre a transparente, así
+              el paso del bloque de texto al vídeo no corta en seco. */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-[linear-gradient(to_bottom,var(--slate)_0%,var(--slate)_50%,transparent_100%)] lg:hidden" />
+        </div>
+        {/* Bloque de texto: fondo oscuro sólido, sin vídeo detrás. */}
+        <div className="relative order-1 mx-auto flex w-full max-w-6xl items-start bg-slate px-4 pt-8 pb-8 sm:px-6 sm:pt-12 sm:pb-10 lg:items-center lg:bg-transparent lg:py-24">
           <div className="ml-auto w-full lg:max-w-[560px]">
             <motion.span
               initial={{ opacity: 0, y: 16 }}
