@@ -107,13 +107,6 @@ export const Route = createFileRoute("/aviso-legal")({
               </p>
               <ul className="list-disc space-y-2 pl-5">
                 <li>
-                  02. «Atardecer en Binibeca» (título orientativo) · Luca Sbardella ·{" "}
-                  <ExternalA href="https://creativecommons.org/licenses/by/2.0/">
-                    CC BY 2.0
-                  </ExternalA>{" "}
-                  · Wikimedia Commons · <span className="font-medium">URL de origen: TODO</span>.
-                </li>
-                <li>
                   03. «Cala Pregonda» · MontanNito ·{" "}
                   <ExternalA href="https://creativecommons.org/licenses/by-sa/3.0/">
                     CC BY-SA 3.0

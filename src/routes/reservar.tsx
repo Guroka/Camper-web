@@ -95,12 +95,13 @@ function Reservar() {
           <Reveal className="hidden lg:block">
             <PhotoFrame
               aspect="portrait"
-              alt="Atardecer en la playa de Binibeca, Menorca"
+              alt="Camper blanca aparcada junto a la playa, con el mar y la costa al fondo"
               label="Menorca te espera a tu ritmo"
-              src="/fotos/02_hero_tarifas_atardecer_binibeca.webp"
-              width={1600}
-              height={1200}
-              imgClassName="object-[50%_45%] saturate-[0.85]"
+              src="/fotos/camper-playa.webp"
+              width={828}
+              height={458}
+              imgClassName="object-[35%_50%] saturate-[0.85]"
+              priority
             />
           </Reveal>
         </div>
