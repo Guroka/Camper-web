@@ -15,6 +15,7 @@ import { SiteHeader } from "../components/site-header";
 import { SiteFooter } from "../components/site-footer";
 import { MobileCtaBar } from "../components/mobile-cta-bar";
 import { CookieBanner } from "../components/cookie-banner";
+import { AuryiaChat } from "../components/auryia-chat";
 import { SITE } from "../components/site-data";
 
 const FONT_DISPLAY = "Cormorant Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500";
@@ -212,6 +213,7 @@ function RootComponent() {
         <SiteFooter />
         <MobileCtaBar />
         <CookieBanner />
+        <AuryiaChat />
       </div>
     </QueryClientProvider>
   );
