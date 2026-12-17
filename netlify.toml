@@ -1,0 +1,10 @@
+# Despliegue en Netlify para TanStack Start.
+# El adaptador @netlify/vite-plugin-tanstack-start genera:
+#   - dist/client/  → sitio estático (publish)
+#   - la función SSR de Netlify a partir del servidor de TanStack Start
+[build]
+  command = "npm run build"
+  publish = "dist/client"
+
+[build.environment]
+  NODE_VERSION = "22"
